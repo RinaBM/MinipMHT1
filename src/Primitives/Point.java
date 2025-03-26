@@ -12,6 +12,11 @@ public class Point
         this.xyz = new Double3(x, y, z);
     }
 
+    public Point(Double3 xyz)
+    {
+        this.xyz = xyz;
+    }
+
     @Override
     public String toString()
     {
@@ -26,7 +31,7 @@ public class Point
 
     public Vector subtract(Point other)
     {
-        return this.Double3(other);
+        return new Vector(this.xyz.subtract(Point.xyz));
     }
 
     public Point add(Vector vector)
@@ -34,13 +39,22 @@ public class Point
         return new Point(this.xyz.add(vector.xyz));
     }
 
+
+    /**
+     *  * @param other the second point
+     *  * @return Square the distance between two points
+     */
     public double distanceSquared(Point other)
     {
-        return 0; // מימוש ריק
+        return (((this.x-other.x)*(this.x-other.x)) +((this.y-other.y)*(this.y-other.y))+((this.z-other.z)*(this.z-other.z))); //distance between two points
     }
 
+    /**
+     *  * @param other the second point
+     *  * @return the distance between two points
+     */
     public double distance(Point other)
     {
-        return 0; // מימוש ריק
+        return Math.sqrt(distanceSquared(other));  //distance between two points
     }
 }
