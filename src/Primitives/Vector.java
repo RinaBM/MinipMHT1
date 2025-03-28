@@ -39,7 +39,7 @@ public class Vector extends Point
     }
 
     /**
-     * Scale a vector by a scalar
+     * Scale a vector by a scalar.
      * @param scalar The scaling factor
      * @return A new vector resulting from scaling
      */

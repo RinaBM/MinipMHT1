@@ -59,7 +59,7 @@ public class Point
 
 
     /**
-     *  * Calculates the squared distance between this Point and another Point
+     *  * Calculates the squared distance between this Point and another Point.
      *  * @param other the second point
      *  * @return Square the distance between two points
      */
