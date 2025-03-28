@@ -12,7 +12,8 @@ import static Primitives.Util.isZero;
  * @param  d3 first number
  * @author    Dan Zilberstein
  */
-public record Double3(double d1, double d2, double d3) {
+public record Double3(double d1, double d2, double d3)
+{
 
     /** Zero triad (0,0,0) */
     public static final Double3 ZERO = new Double3(0, 0, 0);
@@ -27,7 +28,8 @@ public record Double3(double d1, double d2, double d3) {
     public Double3(double value) { this(value, value, value); }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(Object obj)
+    {
         if (this == obj) return true;
         return (obj instanceof Double3 other)
                 && isZero(d1 - other.d1)
@@ -98,4 +100,8 @@ public record Double3(double d1, double d2, double d3) {
      *               triad, false otherwise
      */
     public boolean lowerThan(Double3 other) { return d1 < other.d1 && d2 < other.d2 && d3 < other.d3; }
+
+
+
 }
+
