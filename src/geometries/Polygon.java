@@ -1,7 +1,7 @@
 package geometries;
 
 import java.util.List;
-import static Primitives.Util.*;
+import static primitives.Util.*;
 import primitives.*;
 
 /**
