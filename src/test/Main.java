@@ -1,4 +1,18 @@
 package test;
+/**
+ * Isca Sagron 324091214
+ * Email: iscasagron@gmail.com
+ *
+ * Rina Shira 214177644
+ * Email: rina.bm.rina@gmail.com
+ *
+ * URL to our git:
+ * https://github.com/Isca-sagron/stage_1
+ *
+ *
+ *
+ *
+ */
 
 import static java.lang.System.out;
 
