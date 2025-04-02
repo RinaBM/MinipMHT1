@@ -6,10 +6,7 @@ import primitives.Vector;
 /**
  * Plane represents a geometric plane in 3D space.
  * The plane is defined either by three non-collinear points or by a point and a normal vector.
- * <p>
  * The normal vector is stored as a normalized vector to guarantee correct behavior.
- * </p>
-
  */
 public class Plane extends Geometry {
     final Point q0;
@@ -18,7 +15,6 @@ public class Plane extends Geometry {
     /**
      * Constructs a plane from three non-collinear points.
      * The normal vector is computed from the cross product of the edge vectors.
-     *
      * @param p1 first point
      * @param p2 second point
      * @param p3 third point

@@ -4,11 +4,7 @@ import primitives.Point;
 
 /**
  * Triangle represents a triangle in 3D space defined by 3 vertices.
- * <p>
- * It is a subclass of Polygon with exactly 3 vertices.
- * </p>
- *@author  Rina and Isca
-
+ * It is a subclass of Polygon with exactly 3 vertices
  */
 public class Triangle extends Polygon {
 

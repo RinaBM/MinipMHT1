@@ -86,7 +86,7 @@ public class Vector extends Point
         double x = this.xyz.d2() * other.xyz.d3() - this.xyz.d3() * other.xyz.d2();
         double y = this.xyz.d3() * other.xyz.d1() - this.xyz.d1() * other.xyz.d3();
         double z = this.xyz.d1() * other.xyz.d2() - this.xyz.d2() * other.xyz.d1();
-        return new Vector(x, y, z); // בנאי כבר יזרוק חריגה אם אפס
+        return new Vector(x, y, z);
     }
 
     /**

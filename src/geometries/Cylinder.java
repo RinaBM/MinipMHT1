@@ -7,10 +7,7 @@ import primitives.Vector;
 /**
  * Cylinder represents a finite cylinder in 3D space.
  * It extends Tube and adds a height constraint.
- * <p>
  * The base is defined by the ray, and the cylinder extends by height in the direction of the ray.
- * </p>
- *
  */
 public class Cylinder extends Tube {
     final double height;

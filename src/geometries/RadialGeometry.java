@@ -3,10 +3,7 @@ package geometries;
 /**
  * RadialGeometry is an abstract class representing all geometries with a radius,
  * such as Sphere, Tube, and Cylinder.
- * <p>
  * It includes the radius and radius squared fields as final, making the class immutable.
- * </p>
- * Rina and Isca
  **/
 public abstract class RadialGeometry extends Geometry {
     final double radius;

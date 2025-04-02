@@ -5,10 +5,7 @@ import primitives.Vector;
 
 /**
  *  Geometry is an abstract base class representing a geometric shape
- * in 3D Euclidean space.
- * <p>
  * All geometric shapes must implement the getNormal method.
- * </p>
  /**
  *
  */
