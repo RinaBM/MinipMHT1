@@ -2,13 +2,12 @@ package unittests.primitives;
 
 import primitives.Point;
 import primitives.Vector;
-
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+
 
 /**
  * Unit tests for {@link primitives.Point} class
- * @authors Isca Sagron and Rina Shira
+ * @author Isca Sagron and Rina Shira
  */
 class PointTest
 {
@@ -72,11 +71,11 @@ class PointTest
     {
         // ============ Equivalence Partitions Tests ==============
         // TC01: distance squared between p1 to p3, should return 9
-        assertEquals(9, P1.distanceSquared(P3), DELTA,"ERROR: squared distance between points is wrong");
+        assertEquals(9, p1.distanceSquared(p3), DELTA,"ERROR: squared distance between points is wrong");
 
         // =============== Boundary Values Tests ==================
         // TC11: distanceSquared between identical points should return 0
-        assertEquals(0,P1.distanceSquared(P1),DELTA,"ERROR: squared distance between points is wrong");
+        assertEquals(0,p1.distanceSquared(p1),DELTA,"ERROR: squared distance between points is wrong");
     }
 
     @org.junit.jupiter.api.Test
@@ -91,11 +90,3 @@ class PointTest
         assertEquals(0, p1.distance(p1), DELTA, "ERROR: distance between identical points should be 0");
     }
 }
-
-
-
-
-
-
-
-

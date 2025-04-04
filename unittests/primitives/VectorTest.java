@@ -1,13 +1,13 @@
 package unittests.primitives;
 
-
-import primitives.Point;
 import primitives.Vector;
-
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link primitives.Vector} class
+ * @author Isca Sagron and Rina Shira
+ */
 class VectorTest
 {
     Vector v1 = new Vector(1, 2, 3);
@@ -119,8 +119,8 @@ class VectorTest
     void length()
     {
         // ============ Equivalence Partitions Tests ==============
-        //TC01: length of [v1], should return 3
-        assertEquals(3.0, v1.length(), DELTA, "ERROR: length() wrong result");
+        //TC01: length of [v1], should return 3.7416573867739413
+        assertEquals(3.7416573867739413, v1.length(), DELTA, "ERROR: length() wrong result");
     }
 
     /**
