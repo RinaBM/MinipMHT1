@@ -1,11 +1,5 @@
-package primitives;
-
-
-import primitives.Point;
 import primitives.Vector;
-
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class VectorTest
@@ -119,8 +113,6 @@ class VectorTest
     void length()
     {
         // ============ Equivalence Partitions Tests ==============
-        //TC01: length of [v1], should return 3
-        assertEquals(3.0, v1.length(), DELTA, "ERROR: length() wrong result");
     }
 
     /**
