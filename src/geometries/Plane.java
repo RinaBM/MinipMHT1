@@ -3,47 +3,55 @@ package geometries;
 import primitives.Point;
 import primitives.Vector;
 
+import static primitives.Util.isZero;
+
 /**
- * Plane represents a geometric plane in 3D space.
- * The plane is defined either by three non-collinear points or by a point and a normal vector.
- * The normal vector is stored as a normalized vector to guarantee correct behavior.
+ * Plane class represents a three-dimensional plane in space.
+ * The plane is defined by a point and a normal vector.
+ * The normal is calculated using the cross product of two edge vectors.
+ *
+ * @author Tehila
  */
 public class Plane extends Geometry {
-    final Point q0;
-    final Vector normal;
+
+    private final Point q0;
+    private final Vector normal;
 
     /**
-     * Constructs a plane from three non-collinear points.
-     * The normal vector is computed from the cross product of the edge vectors.
-     * @param p1 first point
-     * @param p2 second point
-     * @param p3 third point
+     * Constructor that builds a plane from three non-collinear points.
+     * Calculates the normal using the cross product of the vectors from p1 to p2 and from p1 to p3.
+     *
+     * @param p1 first point on the plane
+     * @param p2 second point on the plane
+     * @param p3 third point on the plane
      */
     public Plane(Point p1, Point p2, Point p3) {
         this.q0 = p1;
-        this.normal = p2.subtract(p1).crossProduct(p3.subtract(p1)).normalize();
+
+        Vector v1 = p2.subtract(p1);
+        Vector v2 = p3.subtract(p1);
+
+        this.normal = v1.crossProduct(v2).normalize();
     }
 
     /**
-     * Constructs a plane from a point and a normal vector.
-     * The normal vector is normalized internally.
+     * Returns the normal vector of the plane.
+     * For all points on a plane, the normal vector is the same.
      *
-     * @param point  a point on the plane
-     * @param normal the normal vector (not necessarily normalized)
-     */
-    public Plane(Point point, Vector normal) {
-        this.q0 = point;
-        this.normal = normal.normalize();
-    }
-
-    /**
-     * Returns the normalized normal vector of the plane.
-     *
-     * @param point unused in this implementation (required by interface)
-     * @return the normalized normal vector
+     * @param point the point on the plane (not used in this implementation)
+     * @return the normal vector of the plane
      */
     @Override
     public Vector getNormal(Point point) {
+        return normal;
+    }
+
+    /**
+     * Returns the normal vector of the plane (overloaded).
+     *
+     * @return the normal vector
+     */
+    public Vector getNormal() {
         return normal;
     }
 }

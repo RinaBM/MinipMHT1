@@ -1,5 +1,5 @@
 package geometries;
-
+import static primitives.Util.isZero;
 import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
@@ -23,16 +23,42 @@ public class Cylinder extends Tube {
         super(axisRay, radius);
         this.height = height;
     }
-
-    /**
-     * Returns the normal vector at the given point on the cylinder surface.
-     * <p>Currently not implemented for full behavior.</p>
-     *
-     * @param point the point on the cylinder
-     * @return the normal vector (returns null for now)
-     */
     @Override
+/**
+ * Returns the normal vector at a given point on the surface of the cylinder.
+ * <p>
+ * The method handles three cases:
+ * <ul>
+ *   <li>Point is on the bottom base → returns -direction</li>
+ *   <li>Point is on the top base → returns +direction</li>
+ *   <li>Point is on the side (mantle) → returns normal as in a tube</li>
+ * </ul>
+ *
+ * @param point the point on the surface of the cylinder
+ * @return the normal vector at the given point
+ */
     public Vector getNormal(Point point) {
-        return null; // to be implemented in future stage
+        Point p0 = axisRay.getP0();     // נקודת התחלה של הציר
+        Vector dir = axisRay.getDir();  // כיוון הציר (מנורמל)
+        double height = this.height;    // גובה הצילינדר
+
+        Vector p0ToP = point.subtract(p0);       // וקטור מהבסיס לנקודה
+        double t = p0ToP.dotProduct(dir);        // היטל של הנקודה על כיוון הציר
+
+        // אם הנקודה על הבסיס התחתון
+        if (isZero(t)) {
+            return dir.scale(-1); // נורמל הפוך לכיוון הציר
+        }
+
+        // אם הנקודה על הבסיס העליון
+        if (isZero(t - height)) {
+            return dir; // נורמל בכיוון הציר
+        }
+
+        // אחרת – נקודה על מעטפת הצילינדר (צד)
+        Point o = p0.add(dir.scale(t)); // נקודה על הציר שהכי קרובה ל־point
+        return point.subtract(o).normalize();
     }
+
+
 }

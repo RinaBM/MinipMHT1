@@ -21,15 +21,19 @@ public class Sphere extends RadialGeometry {
         super(radius);
         this.center = center;
     }
-
-    /**
-     * Returns the normal vector to the sphere at the given point.
-     *
-     * @param point the point on the surface of the sphere
-     * @return the normalized normal vector at the point
-     */
     @Override
-    public Vector getNormal(Point point) {
+/**
+ * Calculates the normal vector to the sphere at a given point on its surface.
+ * The vector is from the center to the point, normalized.
+ *
+ * @param point the point on the surface of the sphere
+ * @return the normalized normal vector at the given point
+ */
+    public Vector getNormal(Point point)
+    {
         return point.subtract(center).normalize();
     }
+
+
+
 }
