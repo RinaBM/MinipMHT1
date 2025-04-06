@@ -24,7 +24,8 @@ import primitives.*;
  * Test program for the 1st stage
  * @author Dan Zilberstein
  */
-public final class Main {
+public final class Main
+{
     /** A point for tests at (1,2,3) */
     private static final Point  P1          = new Point(1, 2, 3);
     /** A point for tests at (2,4,6) */

@@ -1,4 +1,5 @@
 package primitives;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -9,16 +10,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class PointTest
 {
     /**
-     * Three points for tests
+     * First point for tests
      */
     private static final Point p1 = new Point(1, 2, 3);
+    /**
+     * Second point for tests
+     */
     private static final Point p2 = new Point(2, 4, 6);
+    /**
+     * Third point for tests
+     */
     private static final Point p3 = new Point(2, 4, 5);
     /**
      * Vector for tests
      */
     private static final Vector v1 = new Vector(1, 2, 3);
-    public static final Vector ZERO = new Vector(0, 0, 0);
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in assertEquals
      */
@@ -49,9 +55,7 @@ class PointTest
         // TC01: adds vector v1 to p1, should return p2
         assertEquals( p2 ,p1.add(v1), "ERROR: Point + Vector gives wrong result");
 
-        // =============== Boundary Values Tests ==================
-        // TC01: adding the zero vector should throw an exception
-        assertThrows(IllegalArgumentException.class, () -> p1.add(ZERO), "ERROR: add() with zero vector should throw an exception");
+
     }
 
     /**

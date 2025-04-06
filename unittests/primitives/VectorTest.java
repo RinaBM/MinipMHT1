@@ -48,7 +48,7 @@ class VectorTest
     @Test
     void testScale()
     {
-        Vector expected = new Vector(2, 4, 6);
+        final Vector expected = new Vector(2, 4, 6);
         // ============ Equivalence Partitions Tests ==============
         // TC01: scaling [v1] by 2, should return [expected]
         assertEquals(expected, v1.scale(2), "ERROR: scale() by 2 gives wrong result");

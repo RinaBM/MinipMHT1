@@ -10,19 +10,20 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Unit tests for {@link Cylinder} class.
  * Tests the getNormal() method for various locations: side, bottom base, and top base.
- *
  * This class assumes that the point is on the surface of the cylinder,
  * as defined in the exercise requirements.
  *
  * @author Isca Sagron and Rina Shira
  */
-public class CylinderTest {
+public class CylinderTest
+{
 
     /**
      * Test method for {@link Cylinder#getNormal(Point)}.
      */
     @Test
-    void testGetNormal() {
+    void testGetNormal()
+    {
         Ray axisRay = new Ray(new Point(0, 0, 0), new Vector(0, 0, 1));
         Cylinder cylinder = new Cylinder(axisRay, 1, 5);
 

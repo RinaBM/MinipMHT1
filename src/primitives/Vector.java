@@ -111,7 +111,8 @@ public class Vector extends Point
      *
      * @return a new normalized vector
      */
-    public Vector normalize() {
+    public Vector normalize()
+    {
         double len = length();
         if (isZero(len))
             throw new ArithmeticException("Cannot normalize the zero vector");
@@ -135,7 +136,8 @@ public class Vector extends Point
      * @return true if vectors are equal
      */
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(Object obj)
+    {
         if (this == obj) return true;
         return obj instanceof Vector other && this.xyz.equals(other.xyz);
     }

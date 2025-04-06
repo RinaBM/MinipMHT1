@@ -18,7 +18,8 @@ public class Point
      * @param y the Y coordinate
      * @param z the Z coordinate
      */
-    public Point(double x, double y, double z) {
+    public Point(double x, double y, double z)
+    {
         this.xyz = new Double3(x, y, z);
     }
 
@@ -26,7 +27,8 @@ public class Point
      * Constructs a point from a Double3 object.
      * @param xyz a Double3 object containing the coordinates
      */
-    public Point(Double3 xyz) {
+    public Point(Double3 xyz)
+    {
         this.xyz = xyz;
     }
 
@@ -35,7 +37,8 @@ public class Point
      * @param other the point to subtract
      * @return a vector representing the difference
      */
-    public Vector subtract(Point other) {
+    public Vector subtract(Point other)
+    {
         return new Vector(xyz.subtract(other.xyz));
     }
 
@@ -44,7 +47,8 @@ public class Point
      * @param vector the vector to add
      * @return the resulting point
      */
-    public Point add(Vector vector) {
+    public Point add(Vector vector)
+    {
         return new Point(xyz.add(vector.xyz));
     }
 
@@ -64,7 +68,8 @@ public class Point
      * @param other the other point
      * @return the distance
      */
-    public double distance(Point other) {
+    public double distance(Point other)
+    {
         return Math.sqrt(distanceSquared(other));
     }
 
@@ -73,7 +78,8 @@ public class Point
      * @return a string in the format (x,y,z)
      */
     @Override
-    public String toString() {
+    public String toString()
+    {
         return "Point" + xyz.toString();
     }
 
