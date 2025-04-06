@@ -35,5 +35,6 @@ public class PlaneTest
         // ============ Boundary Value Test ====================
         // TC11:Checks that the returned normal vector is normalized (length is 1).
         assertEquals(1.0, normal.length(), 0.00001, "ERROR: Normal vector is not normalized");
+
     }
 }
