@@ -1,4 +1,5 @@
 package primitives;
+// bla bla bla
 
 /**
  * Ray represents a half-line (a ray) in 3D space defined by a starting point and a direction vector.
@@ -7,7 +8,8 @@ package primitives;
  * </p>
  * @author Rina and Isca
  */
-public class Ray {
+public class Ray
+{
     private final Point head;
     private final Vector direction;
 
@@ -18,7 +20,8 @@ public class Ray {
      * @param point  the origin point of the ray (P₀)
      * @param vector the direction vector of the ray
      */
-    public Ray(Point point, Vector vector) {
+    public Ray(Point point, Vector vector)
+    {
         this.head = point;
         this.direction = vector.normalize();
     }
@@ -47,7 +50,8 @@ public class Ray {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(Object obj)
+    {
         if (this == obj) return true;
         return obj instanceof Ray other
                 && head.equals(other.head)

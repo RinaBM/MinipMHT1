@@ -1,9 +1,9 @@
 package primitives;
+// bla bla bla
 
 /**
  * Point represents a point in 3D Cartesian space using Double3 values.
  * @author Rina and Isca
- * bla bla bla
  */
 
 public class Point

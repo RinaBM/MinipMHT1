@@ -1,8 +1,10 @@
 package primitives;
+// bla bla bla
 
 /** Util class is used for some internal utilities, e.g. controlling accuracy
  * @author Dan */
-public final class Util {
+public final class Util
+{
     /** It is binary, equivalent to ~1/1,000,000,000,000 in decimal (12 digits) */
     private static final int ACCURACY = -40;
 
@@ -16,7 +18,8 @@ public final class Util {
      * NB: exponent is stored "normalized" (i.e. always positive by adding 1023)<br>
      * @param  num the original number
      * @return     the exponent value */
-    private static int getExp(double num) {
+    private static int getExp(double num)
+    {
         // 1. doubleToRawLongBits: "convert" the stored number to set of bits
         // 2. Shift all 52 bits to the right (removing mantissa)
         // 3. Zero the sign of number bit by mask 0x7FF

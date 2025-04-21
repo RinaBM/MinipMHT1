@@ -1,4 +1,5 @@
 package geometries;
+// bla bla bla
 
 import primitives.Point;
 import primitives.Vector;
@@ -17,7 +18,8 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>Author: Isca Sagron and Rina Shira</p>
  */
-public class SphereTest {
+public class SphereTest
+{
 
     /**
      * Test method for {@link Sphere#getNormal(Point)}.

@@ -1,7 +1,5 @@
-/**
- *
- */
 package primitives;
+// bla bla bla
 
 import static primitives.Util.isZero;
 

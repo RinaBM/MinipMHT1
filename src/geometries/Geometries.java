@@ -1,4 +1,6 @@
 package geometries;
+// bla bla bla
+
 import primitives.Point;
 import primitives.Ray;
 //import geometries.Intersectable;
@@ -33,6 +35,7 @@ private final List<Intersectable> geometries = new ArrayList<>();
         }
 
         return intersections;
+
 */
 
 }

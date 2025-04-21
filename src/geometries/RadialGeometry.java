@@ -1,4 +1,5 @@
 package geometries;
+// bla bla bla
 
 /**
  * RadialGeometry is an abstract class representing all geometries with a radius,
