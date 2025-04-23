@@ -1,8 +1,6 @@
 package primitives;
 import static primitives.Util.isZero;
 
-// bla bla bla
-
 /**
  * Ray represents a half-line (a ray) in 3D space defined by a starting point and a direction vector.
  * <p>
