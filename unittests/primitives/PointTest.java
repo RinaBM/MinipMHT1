@@ -1,6 +1,4 @@
 package primitives;
-// bla bla bla
-
 import static org.junit.jupiter.api.Assertions.*;
 
 

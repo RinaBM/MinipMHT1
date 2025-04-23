@@ -1,5 +1,4 @@
 package geometries;
-
 import java.util.List;
 import static primitives.Util.*;
 import primitives.*;

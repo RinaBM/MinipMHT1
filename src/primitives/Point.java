@@ -1,5 +1,4 @@
 package primitives;
-// bla bla bla
 
 /**
  * Point represents a point in 3D Cartesian space using Double3 values.
