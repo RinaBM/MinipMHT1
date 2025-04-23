@@ -15,7 +15,8 @@ import primitives.*;
  * Testing Polygons
  * @author Dan
  */
-class PolygonTests {
+class PolygonTests
+{
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in
      * assertEquals
@@ -24,7 +25,8 @@ class PolygonTests {
 
     /** Test method for {@link geometries.Polygon#Polygon(primitives.Point...)}. */
     @Test
-    void testConstructor() {
+    void testConstructor()
+    {
         // ============ Equivalence Partitions Tests ==============
 
         // TC01: Correct concave quadrangular with vertices in correct order
@@ -72,7 +74,8 @@ class PolygonTests {
 
     /** Test method for {@link geometries.Polygon#getNormal(primitives.Point)}. */
     @Test
-    void testGetNormal() {
+    void testGetNormal()
+    {
         // ============ Equivalence Partitions Tests ==============
         // TC01: There is a simple single test here - using a quad
         Point[] pts =
@@ -89,4 +92,24 @@ class PolygonTests {
             assertEquals(0d, result.dotProduct(pts[i].subtract(pts[i == 0 ? 3 : i - 1])), DELTA,
                     "Polygon's normal is not orthogonal to one of the edges");
     }
+
+
+    @Test
+    void testFindIntersections()
+    {
+        //insidePolygon
+        Polygon polygon = new Polygon(new Point(0, 0, 0), new Point(1, 0, 0), new Point(1, 1, 0), new Point(0, 1, 0));
+
+        Ray ray = new Ray(new Point(0.5, 0.5, -1), new Vector(0, 0, 1));
+        List<Point> result = polygon.findIntersections(ray);
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(new Point(0.5, 0.5, 0), result.get(0));
+
+        //outsidePolygon
+        Ray ray1 = new Ray(new Point(1.5, 0.5, -1), new Vector(0, 0, 1));
+        assertNull(polygon.findIntersections(ray1));
+    }
+
+
 }

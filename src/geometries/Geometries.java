@@ -1,41 +1,32 @@
 package geometries;
-// bla bla bla
-
 import primitives.Point;
 import primitives.Ray;
-//import geometries.Intersectable;
-
 import java.util.List;
 import java.util.ArrayList;
 
 public class Geometries
 {
-/**
-private final List<Intersectable> geometries = new ArrayList<>();
-
-
-
+    private final List<Intersectable> geometries = new ArrayList<>();
 
     @Override
     public List<Point> findIntersections(Ray ray)
     {
-        List<Point> intersections = null;  //רשימה שתאסוף את כל נקודות החיתוך באגד
+        List<Point> result = null;  //List of all intersection points, starting from NULL
 
-        for (Intersectable geometry : geometries)
+        for (Intersectable item : geometries)
         {
-            List<Point> geoIntersections = geometry.findIntersections(ray);
-            if (geoIntersections != null)
+            List<Point> intersections = item.findIntersections(ray);
+            if (intersections != null)
             {
-                if (intersections == null)
+                if (result == null)
                 {
                     intersections = new ArrayList<>();
                 }
-                intersections.addAll(geoIntersections);
+                result.addAll(intersections);
             }
         }
 
-        return intersections;
-
-*/
+        return result;
+    }
 
 }

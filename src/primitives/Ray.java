@@ -1,4 +1,6 @@
 package primitives;
+import static primitives.Util.isZero;
+
 // bla bla bla
 
 /**
@@ -57,4 +59,22 @@ public class Ray
                 && head.equals(other.head)
                 && direction.equals(other.direction);
     }
+
+
+    /**
+     * Calculates a point on the ray at a given distance from the ray's origin.
+     *
+     * @param t distance from the origin (can be positive, zero or negative)
+     * @return the point at distance t along the ray's direction
+     * @throws IllegalArgumentException if t is zero and causes an invalid vector scaling
+     */
+    public Point getPoint(double t)
+    {
+        if (isZero(t))
+        {
+            return head;
+        }
+        return head.add(direction.scale(t));
+    }
 }
+

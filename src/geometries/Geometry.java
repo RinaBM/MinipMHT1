@@ -1,7 +1,4 @@
 package geometries;
-// bla bla bla
-
-
 import primitives.Point;
 import primitives.Vector;
 
@@ -11,7 +8,8 @@ import primitives.Vector;
  /**
  *
  */
-public abstract class Geometry {
+public abstract class Geometry implements Intersectable
+{
 
     /**
      * Returns the normal vector to the geometry at the given point.

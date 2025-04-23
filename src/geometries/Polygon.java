@@ -1,5 +1,4 @@
 package geometries;
-// bla bla bla
 
 import java.util.List;
 import static primitives.Util.*;
@@ -10,7 +9,8 @@ import primitives.*;
  * system
  * @author Dan
  */
-public class Polygon extends Geometry {
+public class Polygon extends Geometry
+{
     /** List of polygon's vertices */
     protected final List<Point> vertices;
     /** Associated plane in which the polygon lays */
@@ -79,5 +79,44 @@ public class Polygon extends Geometry {
 
     @Override
     public Vector getNormal(Point point) { return plane.getNormal(point); }
+
+
+
+
+
+
+    @Override
+    public List<Point> findIntersections(Ray ray)
+    {
+        // בדיקה ראשונית עם המישור של המצולע
+        List<Point> planeIntersections = plane.findIntersections(ray);
+        if (planeIntersections == null) return null;
+
+        Point p0 = ray.getP0();
+        Vector v = ray.getDir();
+
+        int size = vertices.size();
+        Vector v1 = vertices.get(size - 1).subtract(p0);
+        Vector v2 = vertices.get(0).subtract(p0);
+
+        Vector n = v1.crossProduct(v2).normalize();
+        double sign = alignZero(v.dotProduct(n));
+        if (isZero(sign)) return null;
+
+        boolean positive = sign > 0;
+
+        // לולאה שבודקת עבור כל זוג קודקודים
+        for (int i = 1; i < size; ++i)
+        {
+            v1 = v2;
+            v2 = vertices.get(i).subtract(p0);
+            n = v1.crossProduct(v2).normalize();
+            sign = alignZero(v.dotProduct(n));
+            if (isZero(sign) || (sign > 0) != positive) return null;
+        }
+
+        return planeIntersections;
+    }
+
 
 }
