@@ -11,7 +11,8 @@ import primitives.Vector;
  * It extends Tube and adds a height constraint.
  * The base is defined by the ray, and the cylinder extends by height in the direction of the ray.
  */
-public class Cylinder extends Tube {
+public class Cylinder extends Tube
+{
     final double height;
 
     /**
@@ -39,7 +40,8 @@ public class Cylinder extends Tube {
  * @param point the point on the surface of the cylinder
  * @return the normal vector at the given point
  */
-    public Vector getNormal(Point point) {
+    public Vector getNormal(Point point)
+    {
         Point p0 = axisRay.getP0();     // נקודת התחלה של הציר
         Vector dir = axisRay.getDir();  // כיוון הציר (מנורמל)
         double height = this.height;    // גובה הצילינדר

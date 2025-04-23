@@ -1,41 +1,47 @@
 package geometries;
-// bla bla bla
 
-import primitives.Point;
 import primitives.Ray;
-//import geometries.Intersectable;
+import primitives.Point;
 
+import java.util.LinkedList;
 import java.util.List;
-import java.util.ArrayList;
 
-public class Geometries
-{
 /**
-private final List<Intersectable> geometries = new ArrayList<>();
+ * A collection of geometric objects that can be intersected by a ray.
+ */
+public class Geometries implements Intersectable {
 
+    /** List of geometric objects */
+    private final List<Intersectable> geometries = new LinkedList<>();
 
+    /** Default constructor - creates an empty collection */
+    public Geometries() {}
 
+    /**
+     * Constructor with initial geometric objects
+     * @param geometries objects to add
+     */
+    public Geometries(Intersectable... geometries) {
+        add(geometries);
+    }
 
-    @Override
-    public List<Point> findIntersections(Ray ray)
-    {
-        List<Point> intersections = null;  //רשימה שתאסוף את כל נקודות החיתוך באגד
-
-        for (Intersectable geometry : geometries)
-        {
-            List<Point> geoIntersections = geometry.findIntersections(ray);
-            if (geoIntersections != null)
-            {
-                if (intersections == null)
-                {
-                    intersections = new ArrayList<>();
-                }
-                intersections.addAll(geoIntersections);
-            }
+    /**
+     * Adds objects to the collection
+     * @param geometries objects to add
+     */
+    public void add(Intersectable... geometries) {
+        for (Intersectable g : geometries) {
+            this.geometries.add(g);
         }
+    }
 
-        return intersections;
-
-*/
-
+    /**
+     * Finds intersection points with the ray (currently returns null)
+     * @param ray the ray
+     * @return null
+     */
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        return null;
+    }
 }

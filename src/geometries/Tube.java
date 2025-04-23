@@ -12,7 +12,8 @@ import primitives.Vector;
  The tube does not include end caps and is infinite in both directions.</p>
  * @author Isca and Rina
  */
-public class Tube extends RadialGeometry {
+public class Tube extends RadialGeometry
+{
     final Ray axisRay;
 
     /**
@@ -21,7 +22,8 @@ public class Tube extends RadialGeometry {
      * @param axisRay the central axis of the tube
      * @param radius the radius of the tube
      */
-    public Tube(Ray axisRay, double radius) {
+    public Tube(Ray axisRay, double radius)
+    {
         super(radius);
         this.axisRay = axisRay;
     }
@@ -34,7 +36,8 @@ public class Tube extends RadialGeometry {
      * @return the normal vector at the point
      */
     @Override
-    public Vector getNormal(Point point) {
+    public Vector getNormal(Point point)
+    {
         // projection of (P - P0) onto the axis direction
         Point p0 = axisRay.getP0();
         Vector dir = axisRay.getDir();
