@@ -43,7 +43,8 @@ public class PlaneTest {
      * Test method for {@link Plane#findIntersections(Ray)}.
      */
     @Test
-    void testFindIntersections() {
+    void testFindIntersections()
+    {
         Plane plane = new Plane(
                 new Point(0, 0, 1),
                 new Point(1, 0, 1),

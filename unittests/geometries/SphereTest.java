@@ -43,7 +43,7 @@ class SphereTests {
         List<Point> result = sphere.findIntersections(ray);
         assertNotNull(result);
         assertEquals(1, result.size());
-        assertEquals(new Point(2, 0.5, 0), result.get(0));
+        assertEquals(new Point(1 + Math.sqrt(0.75), 0.5, 0), result.get(0));
     }
 
     /** TC04: Ray starts after the sphere – no intersection */

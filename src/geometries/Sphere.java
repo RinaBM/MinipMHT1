@@ -1,17 +1,17 @@
 package geometries;
-// bla bla bla
 import java.util.List;
 import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
-
+import static primitives.Util.alignZero;
 /**
  * Sphere represents a 3D sphere defined by a center point and a radius.
  * This class extends RadialGeometry.
  * The radius must be positive. The center is immutable.
  * @author Rina and Isca
  */
-public class Sphere extends RadialGeometry implements Intersectable{
+public class Sphere extends RadialGeometry implements Intersectable
+{
     final Point center;
 
     /**
@@ -34,12 +34,40 @@ public class Sphere extends RadialGeometry implements Intersectable{
     {
         return point.subtract(center).normalize();
     }
-    Plane plane = new Plane(
-            new Point(0, 0, 1),
-            new Point(1, 0, 1),
-            new Point(0, 1, 1)
-    );
+    Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
+    @Override
+    public List<Point> findIntersections(Ray ray)
+    {
+        Point p0 = ray.getP0();
+        Vector v = ray.getDir();
+        Point o = center;
+
+        Vector u;
+        try {
+            u = o.subtract(p0);
+        } catch (IllegalArgumentException e)
+        {
+            // הקרן מתחילה במרכז הכדור
+            return List.of(ray.getPoint(radius));
+        }
+
+        double tm = alignZero(v.dotProduct(u));
+        double d = alignZero(Math.sqrt(u.lengthSquared() - tm * tm));
+        if (d >= radius) return null;
+
+        double th = alignZero(Math.sqrt(radius * radius - d * d));
+        double t1 = alignZero(tm - th);
+        double t2 = alignZero(tm + th);
+
+        if (t1 > 0 && t2 > 0)
+            return List.of(ray.getPoint(t1), ray.getPoint(t2));
+        if (t1 > 0)
+            return List.of(ray.getPoint(t1));
+        if (t2 > 0)
+            return List.of(ray.getPoint(t2));
+        return null;
+    }
 
 
 

@@ -13,6 +13,7 @@ class RayTest
     void testGetPoint()
     {
         Ray ray = new Ray(new Point(1, 2, 3), new Vector(1, 0, 0));
+
         // ============ Equivalence Partitions Tests ==============
         // TC01: t > 0 (positive distance)
         assertEquals(new Point(3, 2, 3), ray.getPoint(2), "ERROR: getPoint() wrong for positive t");

@@ -1,6 +1,4 @@
 package geometries;
-// bla bla bla
-
 import static primitives.Util.isZero;
 import primitives.Point;
 import primitives.Ray;

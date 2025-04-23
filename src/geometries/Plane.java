@@ -1,13 +1,12 @@
 package geometries;
-// bla bla bla
-
 import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
+import static primitives.Util.alignZero;
+import static primitives.Util.isZero;
 
 import java.util.List;
 
-import static primitives.Util.isZero;
 
 /**
  * Plane class represents a three-dimensional plane in space.
@@ -15,7 +14,8 @@ import static primitives.Util.isZero;
  * The normal is calculated using the cross product of two edge vectors.
  * @author Isca and Rina
  */
-public class Plane extends Geometry implements Intersectable {
+public class Plane extends Geometry implements Intersectable
+{
 
     private final Point q0;
     private final Vector normal;
@@ -28,7 +28,8 @@ public class Plane extends Geometry implements Intersectable {
      * @param p2 second point on the plane
      * @param p3 third point on the plane
      */
-    public Plane(Point p1, Point p2, Point p3) {
+    public Plane(Point p1, Point p2, Point p3)
+    {
         this.q0 = p1;
 
         Vector v1 = p2.subtract(p1);
@@ -58,7 +59,21 @@ public class Plane extends Geometry implements Intersectable {
     }
 
     @Override
-    public List<Point> findIntersections(Ray ray) {
-        return null;
+    public List<Point> findIntersections(Ray ray)
+    {
+        if (q0.equals(ray.getP0())) return null;
+
+        Vector v = ray.getDir();
+        Point p0 = ray.getP0();
+
+        double nv = normal.dotProduct(v);
+        if (isZero(nv)) return null; // הקרן מקבילה למישור
+
+        Vector u = q0.subtract(p0);
+        double t = alignZero(normal.dotProduct(u) / nv);
+        if (t <= 0) return null;
+
+        return List.of(ray.getPoint(t));
     }
+
 }
