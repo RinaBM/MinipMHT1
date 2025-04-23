@@ -1,13 +1,48 @@
 package geometries;
-import primitives.Point;
 import primitives.Ray;
-import java.util.List;
+import primitives.Point;
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
-public class Geometries
+/**
+ * A collection of geometric objects that can be intersected by a ray.
+ */
+public class Geometries implements Intersectable
 {
-    private final List<Intersectable> geometries = new ArrayList<>();
 
+    /** List of geometric objects */
+    private final List<Intersectable> geometries = new LinkedList<>();
+
+    /** Default constructor - creates an empty collection */
+    public Geometries() {}
+
+    /**
+     * Constructor with initial geometric objects
+     * @param geometries objects to add
+     */
+    public Geometries(Intersectable... geometries)
+    {
+        add(geometries);
+    }
+
+    /**
+     * Adds objects to the collection
+     * @param geometries objects to add
+     */
+    public void add(Intersectable... geometries)
+    {
+        for (Intersectable g : geometries)
+        {
+            this.geometries.add(g);
+        }
+    }
+
+    /**
+     * Finds intersection points with the ray (currently returns null)
+     * @param ray the ray
+     * @return null
+     */
     @Override
     public List<Point> findIntersections(Ray ray)
     {

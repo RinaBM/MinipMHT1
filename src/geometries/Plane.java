@@ -2,7 +2,10 @@ package geometries;
 // bla bla bla
 
 import primitives.Point;
+import primitives.Ray;
 import primitives.Vector;
+
+import java.util.List;
 
 import static primitives.Util.isZero;
 
@@ -10,10 +13,9 @@ import static primitives.Util.isZero;
  * Plane class represents a three-dimensional plane in space.
  * The plane is defined by a point and a normal vector.
  * The normal is calculated using the cross product of two edge vectors.
- *
- * @author Tehila
+ * @author Isca and Rina
  */
-public class Plane extends Geometry {
+public class Plane extends Geometry implements Intersectable {
 
     private final Point q0;
     private final Vector normal;
@@ -38,7 +40,6 @@ public class Plane extends Geometry {
     /**
      * Returns the normal vector of the plane.
      * For all points on a plane, the normal vector is the same.
-     *
      * @param point the point on the plane (not used in this implementation)
      * @return the normal vector of the plane
      */
@@ -54,5 +55,10 @@ public class Plane extends Geometry {
      */
     public Vector getNormal() {
         return normal;
+    }
+
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        return null;
     }
 }
