@@ -43,19 +43,16 @@ public class Geometries implements Intersectable
      * @param ray the ray
      * @return null
      */
-    @Override
-    public List<Point> findIntersections(Ray ray)
-    {
-        List<Point> result = null;  //List of all intersection points, starting from NULL
 
-        for (Intersectable item : geometries)
-        {
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        List<Point> result = null;
+
+        for (Intersectable item : geometries) {
             List<Point> intersections = item.findIntersections(ray);
-            if (intersections != null)
-            {
-                if (result == null)
-                {
-                    intersections = new ArrayList<>();
+            if (intersections != null) {
+                if (result == null) {
+                    result = new ArrayList<>();
                 }
                 result.addAll(intersections);
             }
@@ -63,5 +60,6 @@ public class Geometries implements Intersectable
 
         return result;
     }
+
 
 }
