@@ -9,7 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Unit tests for {@link Sphere#findIntersections(Ray)}.
  */
-class SphereTests {
+class SphereTests
+{
 
     Sphere sphere = new Sphere(new Point(1, 0, 0), 1);
 
