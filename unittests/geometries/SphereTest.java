@@ -135,6 +135,7 @@ class SphereTests {
     /**
      * Test method for {@link geometries.Sphere#getNormal(Point)}.
      */
+
     @Test
     void testGetNormal()
     {
