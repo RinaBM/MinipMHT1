@@ -9,7 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Unit tests for {@link Sphere#findIntersections(Ray)}.
  */
-class SphereTests {
+class SphereTests
+{
 
     Sphere sphere = new Sphere(new Point(1, 0, 0), 1);
 
@@ -24,7 +25,8 @@ class SphereTests {
 
     /** TC02: Ray starts before the sphere and goes through it – 2 points */
     @Test
-    void test_TC02_entersAndExits() {
+    void test_TC02_entersAndExits()
+    {
         Ray ray = new Ray(new Point(-1, 0, 0), new Vector(1, 0, 0));
         List<Point> expected = List.of(new Point(0, 0, 0), new Point(2, 0, 0));
         List<Point> result = sphere.findIntersections(ray);
@@ -45,7 +47,8 @@ class SphereTests {
 
     /** TC04: Ray starts after the sphere – no intersection */
     @Test
-    void test_TC04_after() {
+    void test_TC04_after()
+    {
         Ray ray = new Ray(new Point(3, 0, 0), new Vector(1, 0, 0));
         assertNull(sphere.findIntersections(ray));
     }
@@ -54,7 +57,8 @@ class SphereTests {
 
     /** TC11: Ray starts at sphere and goes inside – 1 point */
     @Test
-    void test_TC11_fromSurfaceInward() {
+    void test_TC11_fromSurfaceInward()
+    {
         Ray ray = new Ray(new Point(0, 0, 0), new Vector(1, 0, 0));
         List<Point> result = sphere.findIntersections(ray);
         assertNotNull(result);
