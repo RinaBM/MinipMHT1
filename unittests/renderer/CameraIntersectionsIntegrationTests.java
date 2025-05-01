@@ -41,6 +41,9 @@ public class CameraIntersectionsIntegrationTests
     }
 
 
+
+
+
     /**
      * Integration test for Camera and Sphere intersection.
      * <p>
@@ -50,7 +53,7 @@ public class CameraIntersectionsIntegrationTests
      */
     @Test
     //done
-    //, ובדיקה שיש 2 כמו שצפוי. בדיקה כמה חיתוכים יש בין הקרניים לספירה
+    //  על כמה סוגי ספירות . בדיקה כמה חיתוכים יש בין הקרניים לספירה
     public void testSphereIntersections()
     {
         //בונים אובייקט Camera
@@ -85,7 +88,52 @@ public class CameraIntersectionsIntegrationTests
         //מצפים שיהיו בדיוק 2 חיתוכים (לפי ההגדרות של הסצנה).
         //אם לא ➔ הטסט ייכשל ויוציא הודעת שגיאה: "Wrong number of intersections with Sphere".
         assertEquals(2, intersectionCount, "Wrong number of intersections with Sphere");
+
+        //ספירה גדולה, מכסה את רוב שדה הראייה - כמעט כל קרן חותכת אותה פעמיים
+        // Sphere r=2.5, center at (0,0,-2.5)
+        Sphere sphere1 = new Sphere(new Point(0, 0, -2.5), 2.5);
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += sphere1.findIntersections(ray) == null ? 0 : sphere1.findIntersections(ray).size();
+        }
+        assertEquals(18, intersectionCount, "Wrong number of intersections with Sphere of radius 2.5");
+
+        //ספירה בינונית, מכסה חלק מהפיקסלים - פחות קרניים חותכות אבל עדיין יש חיתוכים כפולים
+        // Sphere r=2, center at (0,0,-2)
+        Sphere sphere2 = new Sphere(new Point(0, 0, -2), 2);
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += sphere2.findIntersections(ray) == null ? 0 : sphere2.findIntersections(ray).size();
+        }
+        assertEquals(10, intersectionCount, "Wrong number of intersections with Sphere of radius 2");
+
+        //ספירה ממש גדולה, קרובה למצלמה, מכסה את כל השדה - רק 9 חיתוכים (קרן נכנסת פנימה ישירות)
+        // Sphere r=4, center at (0,0,-0.5)
+        Sphere sphere3 = new Sphere(new Point(0, 0, -0.5), 4);
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += sphere3.findIntersections(ray) == null ? 0 : sphere3.findIntersections(ray).size();
+        }
+        assertEquals(9, intersectionCount, "Wrong number of intersections with Sphere of radius 4");
+
+        //ספירה קטנה מאוד, מאחורי המצלמה - אף קרן לא פוגעת בה (0 חיתוכים)
+        // Sphere r=0.5, center at (0,0,1)
+        Sphere sphere4 = new Sphere(new Point(0, 0, 1), 0.5);
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += sphere4.findIntersections(ray) == null ? 0 : sphere4.findIntersections(ray).size();
+        }
+        assertEquals(0, intersectionCount, "Wrong number of intersections with Sphere of radius 0.5");
+
     }
+
+
+
+
 
     /**
      * Integration test for Camera and Plane intersection.
@@ -106,13 +154,12 @@ public class CameraIntersectionsIntegrationTests
                 .setResolution(3, 3)
                 .build();
 
-        //יוצרים מישור שממוקם ב-(0,0,-5) ומכוון קדימה בציר Z.
-        //כלומר, המישור מאונך לקרניים (ניצב להן).
-        Plane plane = new Plane(new Point(0, 0, -5), new Vector(0, 0, 1));
 
         //מייצרים את כל הקרניים שיוצאות מהמצלמה דרך כל הפיקסלים.
         List<Ray> rays = generateRaysForViewPlane(camera);
 
+        //Plane perpendicular to the rays
+        Plane plane = new Plane(new Point(0, 0, -5), new Vector(0, 0, 1));
         int intersectionCount = 0;
         for (Ray ray : rays)
         {
@@ -121,7 +168,29 @@ public class CameraIntersectionsIntegrationTests
 
         //מצפים שכל הקרניים ייפגשו עם המישור
         assertEquals(9, intersectionCount, "Wrong number of intersections with Plane");
+
+
+        // Plane with slight slope
+        Plane plane1 = new Plane(new Point(10, 0, -10), new Point(0, 10, -2), new Point(0, -10, -15));
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += plane1.findIntersections(ray) == null ? 0 : plane1.findIntersections(ray).size();
+        }
+        //למרות השיפוע עדיין מצפים שכל הקרניים ייפגשו עם המישור
+        assertEquals(9, intersectionCount, "Wrong number of intersections with slightly sloped Plane");
+
+        // Plane with big slope
+        Plane plane2 = new Plane(new Point(10, 0, -10), new Vector(0, 6, -5));
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += plane2.findIntersections(ray) == null ? 0 : plane2.findIntersections(ray).size();
+        }
+        assertEquals(6, intersectionCount, "Wrong number of intersections with steeply sloped Plane");
     }
+
+
 
     /**
      * Integration test for Camera and Triangle intersection.
@@ -141,17 +210,27 @@ public class CameraIntersectionsIntegrationTests
                 .setResolution(3, 3)
                 .build();
 
-
-        Triangle triangle = new Triangle(new Point(0, 1, -2), new Point(1, -1, -2), new Point(-1, -1, -2));
-
         List<Ray> rays = generateRaysForViewPlane(camera);
 
+        //משולש קטן, ונמוך יחסית
+        Triangle triangle = new Triangle(new Point(0, 1, -2), new Point(1, -1, -2), new Point(-1, -1, -2));
         int intersectionCount = 0;
         for (Ray ray : rays)
         {
             intersectionCount += triangle.findIntersections(ray) == null ? 0 : triangle.findIntersections(ray).size();
         }
-
         assertEquals(1, intersectionCount, "Wrong number of intersections with Triangle");
+
+        //משולש גדול ומתפרס רחב למעלה
+        Triangle triangle1 = new Triangle(new Point(0, 20, -2), new Point(1, -1, -2), new Point(-1, -1, -2));
+        intersectionCount = 0;
+        for (Ray ray : rays)
+        {
+            intersectionCount += triangle1.findIntersections(ray) == null ? 0 : triangle1.findIntersections(ray).size();
+        }
+        assertEquals(2, intersectionCount, "Wrong number of intersections with large Triangle");
+
+
+
     }
 }
