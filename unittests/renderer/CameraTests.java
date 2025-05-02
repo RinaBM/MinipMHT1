@@ -1,9 +1,8 @@
 package renderer;
 
-import static org.junit.Assert.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+
 
 import primitives.*;
 import renderer.Camera;
@@ -12,10 +11,11 @@ import renderer.Camera;
  * Testing Camera Class
  * @author Dan
  */
-class CameraTest
-{
+class CameraTest {
     /** Camera builder for the tests */
-    private final Camera.Builder cameraBuilder = Camera.getBuilder().setLocation(Point.ZERO).setVpDistance(10);
+    private final Camera.Builder cameraBuilder = Camera.getBuilder()
+            .setLocation(Point.ZERO)
+            .setVpDistance(10);
     /** Assert failure message for a bad ray */
     private static final String  BAD_RAY       = "Bad ray";
 
@@ -88,5 +88,6 @@ class CameraTest
         // =============== Boundary Values Tests ==================
         // BV01: set to a target on Y-axis without up
         assertThrows(IllegalArgumentException.class, () -> cameraBuilder.setDirection(new Point(0, 10, 0)).build());
+
     }
 }

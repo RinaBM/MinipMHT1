@@ -73,6 +73,7 @@ public class Vector extends Point
         return xyz.d1() * other.xyz.d1() + xyz.d2() * other.xyz.d2() + xyz.d3() * other.xyz.d3();
     }
 
+
     /**
      * Computes the cross-product (vector product) of this vector and another.
      * The result is orthogonal to both original vectors.
@@ -140,4 +141,21 @@ public class Vector extends Point
         if (this == obj) return true;
         return obj instanceof Vector other && this.xyz.equals(other.xyz);
     }
+
+    /**
+     * Checks if this vector is orthogonal (perpendicular) to another vector.
+     *
+     * @param other the other vector
+     * @return true if the vectors are orthogonal, false otherwise
+     */
+    public boolean isOrthogonal(Vector other)
+    {
+        return Util.isZero(this.dotProduct(other));
+    }
+    // Standard axis vectors
+    public static final Vector AXIS_X = new Vector(1, 0, 0);
+    public static final Vector AXIS_Y = new Vector(0, 1, 0);
+    public static final Vector AXIS_Z = new Vector(0, 0, 1);
+
+
 }
