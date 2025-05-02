@@ -24,7 +24,8 @@ class CameraTest
      * {@link renderer.Camera#constructRay(int, int, int, int)}.
      */
     @Test
-    void testConstructRay() {
+    void testConstructRay()
+    {
         cameraBuilder.setDirection(new Vector(0, 0, -1), new Vector(0, -1, 0));
         Camera camera1 = cameraBuilder.setVpSize(8, 8).build();
         Camera camera2 = cameraBuilder.setVpSize(6, 6).build();
