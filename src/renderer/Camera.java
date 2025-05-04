@@ -9,7 +9,7 @@ import primitives.Util;
  * Camera class implementing the Builder pattern.
  * Supports configuring camera parameters flexibly, including different ways to set the direction.
  */
-public class Camera {
+public class Camera implements Cloneable{
 
     private Point location;
     private Vector vTo;
@@ -39,12 +39,13 @@ public class Camera {
         this.location = builder.location;
         this.vTo = builder.vTo.normalize();
         this.vUp = builder.vUp.normalize();
+        this.vRight = vTo.crossProduct(vUp).normalize();
+        this.vUp = vRight.crossProduct(vTo).normalize();
         this.vpDistance = builder.vpDistance;
         this.vpWidth = builder.vpWidth;
         this.vpHeight = builder.vpHeight;
         this.resolutionX = builder.resolutionX;
         this.resolutionY = builder.resolutionY;
-        this.vRight = vTo.crossProduct(vUp).normalize();
     }
 
     /**
@@ -127,7 +128,10 @@ public class Camera {
          * @param vpHeight height of the view plane
          * @return the builder
          */
+
         public Builder setVpSize(double vpWidth, double vpHeight) {
+            if (vpWidth <= 0 || vpHeight <= 0)
+                throw new IllegalArgumentException("View plane size must be positive");
             this.vpWidth = vpWidth;
             this.vpHeight = vpHeight;
             return this;
@@ -141,6 +145,9 @@ public class Camera {
          * @return the builder
          */
         public Builder setResolution(int resolutionX, int resolutionY) {
+            if (resolutionX <= 0 || resolutionY <= 0) {
+                throw new IllegalArgumentException("Resolution values must be positive");
+            }
             this.resolutionX = resolutionX;
             this.resolutionY = resolutionY;
             return this;
@@ -157,8 +164,6 @@ public class Camera {
             vUp = vUp.normalize();
             Vector right = vTo.crossProduct(vUp).normalize();
             vUp = right.crossProduct(vTo).normalize();
-
-
             return new Camera(this);
         }
     }
@@ -172,21 +177,44 @@ public class Camera {
      * @param i  pixel row index
      * @return Ray through the specified pixel
      */
+
     public Ray constructRay(int nX, int nY, int j, int i) {
         Point pc = location.add(vTo.scale(vpDistance));
         double rY = vpHeight / nY;
         double rX = vpWidth / nX;
-        double yI = -(i - (nY - 1) / 2.0) * rY;
-        double xJ = (j - (nX - 1) / 2.0) * rX;
 
-        Point pij = pc;
+        double xJ = (j - (nX - 1) / 2.0) * rX;
+        double yI = -(i - (nY - 1) / 2.0) * rY;
+
+        Point pIJ = pc;
         if (!Util.isZero(xJ)) {
-            pij = pij.add(vRight.scale(xJ));
+            pIJ = pIJ.add(vRight.scale(xJ));
         }
         if (!Util.isZero(yI)) {
-            pij = pij.add(vUp.scale(yI));
+            pIJ = pIJ.add(vUp.scale(yI));
         }
 
-        return new Ray(location, pij.subtract(location));
+        Vector dir = pIJ.subtract(location).normalize();
+        return new Ray(location, dir);
     }
+    /**
+     * Returns the horizontal resolution (number of pixels across the width).
+     *
+     * @return the width in pixels
+     */
+    public int getWidth()
+    {
+        return this.resolutionX;
+    }
+
+    /**
+     * Returns the vertical resolution (number of pixels across the height).
+     *
+     * @return the height in pixels
+     */
+    public int getHeight()
+    {
+        return this.resolutionY;
+    }
+
 }

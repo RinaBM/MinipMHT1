@@ -4,6 +4,8 @@ import java.util.List;
 import primitives.Ray;
 import primitives.Vector;
 import static primitives.Util.alignZero;
+import primitives.Util;
+
 /**
  * Triangle represents a triangle in 3D space defined by 3 vertices.
  * It is a subclass of Polygon with exactly 3 vertices
@@ -18,10 +20,11 @@ public class Triangle extends Polygon
      * @param p2 second vertex
      * @param p3 third vertex
      */
-    public Triangle(Point p1, Point p2, Point p3) {
+    public Triangle(Point p1, Point p2, Point p3)
+    {
         super(p1, p2, p3);
     }
-    Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
+    //Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
     @Override
     public List<Point> findIntersections(Ray ray)
@@ -46,7 +49,9 @@ public class Triangle extends Polygon
         double s3 = alignZero(v.dotProduct(n3));
 
         if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0))
+        {
             return intersections;
+        }
 
         return null;
     }

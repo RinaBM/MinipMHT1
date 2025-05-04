@@ -39,6 +39,19 @@ public class Plane extends Geometry implements Intersectable
     }
 
     /**
+     * Constructs a plane defined by a point and a normal vector.
+     *
+     * @param point  a point lying on the plane
+     * @param normal the normal vector to the plane (will be normalized internally)
+     */
+    public Plane(Point point, Vector normal)
+    {
+        this.q0 = point;
+        this.normal = normal.normalize();
+    }
+
+
+    /**
      * Returns the normal vector of the plane.
      * For all points on a plane, the normal vector is the same.
      * @param point the point on the plane (not used in this implementation)
