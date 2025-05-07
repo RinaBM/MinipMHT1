@@ -4,12 +4,14 @@ import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
 import primitives.Util;
+import primitives.Color;
 
 /**
  * Camera class implementing the Builder pattern.
  * Supports configuring camera parameters flexibly, including different ways to set the direction.
  */
-public class Camera implements Cloneable{
+public class Camera implements Cloneable
+{
 
     final private Point location;
     final private Vector vTo;
@@ -20,6 +22,87 @@ public class Camera implements Cloneable{
     final private double vpHeight;
     final private int resolutionX;
     final private int resolutionY;
+    private ImageWriter imageWriter;
+    private RayTracerBase rayTracer;
+
+
+    /**
+     * Sets the ray tracer for the camera.
+     *
+     * @param rayTracer the ray tracer to use
+     * @return the camera itself for method chaining
+     */
+    public Camera setRayTracer(RayTracerBase rayTracer)
+    {
+        this.rayTracer = rayTracer;
+        return this;
+    }
+
+    /**
+     * Sets the image writer for the camera.
+     *
+     * @param imageWriter the image writer to use
+     * @return the camera itself for method chaining
+     */
+    public Camera setImageWriter(ImageWriter imageWriter)
+    {
+        this.imageWriter = imageWriter;
+        return this;
+    }
+
+    /**
+     * Casts a ray through the specified pixel and writes the resulting color.
+     *
+     * @param i the row index (Y coordinate)
+     * @param j the column index (X coordinate)
+     */
+    private void castRay(int i, int j)
+    {
+        Ray ray = constructRay(resolutionX, resolutionY, j, i);
+        Color color = rayTracer.traceRay(ray);
+        imageWriter.writePixel(j, i, color);
+    }
+
+    /**
+     * Renders the image by casting rays through all pixels.
+     *
+     * @return the camera itself for method chaining
+     */
+    public Camera renderImage()
+    {
+        for (int i = 0; i < resolutionY; i++)
+        {
+            for (int j = 0; j < resolutionX; j++)
+            {
+                castRay(i, j);
+            }
+        }
+        return this;
+    }
+
+    /**
+     * Draws a grid over the image with the specified interval and color.
+     *
+     * @param interval the grid spacing (number of pixels between lines)
+     * @param color    the color of the grid lines
+     * @return the camera itself for method chaining
+     */
+    public Camera printGrid(int interval, Color color)
+    {
+        for (int i = 0; i < resolutionY; i++)
+        {
+            for (int j = 0; j < resolutionX; j++)
+            {
+                if (i % interval == 0 || j % interval == 0)
+                {
+                    imageWriter.writePixel(j, i, color);
+                }
+            }
+        }
+        return this;
+    }
+
+
 
     /**
      * Returns a new Builder instance for creating a Camera.
@@ -225,5 +308,11 @@ public class Camera implements Cloneable{
     {
         return this.resolutionY;
     }
+
+    public void writeToImage(String name)
+    {
+        imageWriter.writeToImage(name);
+    }
+
 
 }
