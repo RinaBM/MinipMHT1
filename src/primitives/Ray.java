@@ -82,8 +82,21 @@ public class Ray
      * @param points the list of points to check
      * @return the closest point to the ray's origin, or null if the list is null or empty
      */
-    public Point findClosestPoint(List<Point> points) {
-        return null; // temporary implementation
+    public Point findClosestPoint(List<Point> points)
+    {
+        if (points == null || points.isEmpty()) return null;
+        Point closest = points.get(0);
+        double minDist = closest.distance(this.head);
+        for (Point p : points)
+        {
+            double dist = p.distance(this.head);
+            if (dist < minDist)
+            {
+                minDist = dist;
+                closest = p;
+            }
+        }
+        return closest;
     }
 
 }

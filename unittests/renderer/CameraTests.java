@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 
 import primitives.*;
-import renderer.Camera;
 
 /**
  * Testing Camera Class
@@ -63,13 +62,15 @@ class CameraTest {
     }
 
     @Test
-    void testBuilder() {
+    void testBuilder()
+    {
         cameraBuilder.setVpSize(4, 4).setResolution(2, 2);
 
         // ============ Equivalence Partitions Tests ==============
         // EP01: set to a target point without up vector
         Point  target1    = new Point(10, -10, 0);
-        Camera camera1    = cameraBuilder.setDirection(target1).build();
+        Vector direction3 = target1.subtract(Point.ZERO).normalize();
+        Camera camera1    = cameraBuilder.setDirection(direction3, Vector.AXIS_Y).build();
         Point  center1    = target1.subtract(Point.ZERO).normalize().scale(10);
         Vector right1     = Vector.AXIS_Z;
         Vector up1        = new Vector(1, 1, 0).normalize();
@@ -87,7 +88,7 @@ class CameraTest {
 
         // =============== Boundary Values Tests ==================
         // BV01: set to a target on Y-axis without up
-        assertThrows(IllegalArgumentException.class, () -> cameraBuilder.setDirection(new Point(0, 10, 0)).build());
+        assertThrows(IllegalArgumentException.class, () -> cameraBuilder.setDirection(new Vector(0, 10, 0)).build());
 
     }
 }

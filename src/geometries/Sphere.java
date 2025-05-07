@@ -36,6 +36,7 @@ public class Sphere extends RadialGeometry implements Intersectable
     }
     Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
+
     @Override
     public List<Point> findIntersections(Ray ray)
     {
@@ -68,6 +69,7 @@ public class Sphere extends RadialGeometry implements Intersectable
             return List.of(ray.getPoint(t2));
         return null;
     }
+
 
 
 
