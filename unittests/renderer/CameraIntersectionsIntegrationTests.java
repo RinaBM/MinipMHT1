@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Integration tests between {@link Camera} and various {@link Geometry} objects,
  * to verify the correctness of ray-geometry intersection handling.
  *
- * @author Rina
+ * @author Rina and Isca
  */
 
 public class CameraIntersectionsIntegrationTests

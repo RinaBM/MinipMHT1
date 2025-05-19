@@ -6,9 +6,10 @@ import lighting.AmbientLight;
 import primitives.*;
 import scene.Scene;
 
+
 public class RenderTests {
 
-    public RenderTests() { /* to satisfy JavaDoc generator */ }
+    public RenderTests() {}
 
     private final Camera.Builder camera = Camera.getBuilder()
             .setLocation(Point.ZERO)
