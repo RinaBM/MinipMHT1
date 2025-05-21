@@ -158,4 +158,9 @@ public class Vector extends Point
     public static final Vector AXIS_Z = new Vector(0, 0, 1);
 
 
+    // הוסף למחלקת Vector - קונסטרקטור העתקה
+    public Vector(Vector other) {
+        this(other.xyz); // או this(other.getX(), other.getY(), other.getZ());
+    }
+
 }

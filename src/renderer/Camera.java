@@ -1,8 +1,12 @@
 package renderer;
+
+import primitives.Util;
 import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
-import primitives.Util;
+import primitives.Color;
+
+import scene.Scene;
 
 /**
  * Camera class implementing the Builder pattern.
@@ -17,8 +21,11 @@ public class Camera implements Cloneable
     private double vpDistance;
     private double vpWidth;
     private double vpHeight;
-    private int resolutionX;
-    private int resolutionY;
+
+    private ImageWriter imageWriter;
+    private RayTracerBase rayTracer;
+    private int nX; //resolutionX
+    private int nY; // resolutionY
 
     /**
      * Returns a new Builder instance for creating a Camera.
@@ -36,9 +43,13 @@ public class Camera implements Cloneable
     private Camera()
     {
         location = null;
+
         vTo = null;
         vUp = null;
         vRight = null;
+        nX =0;
+        nY=0;
+
     }
 
     /**
@@ -49,7 +60,8 @@ public class Camera implements Cloneable
      * @param i  pixel row index
      * @return Ray through the specified pixel
      */
-    public Ray constructRay(int nX, int nY, int j, int i) {
+    public Ray constructRay(int nX, int nY, int j, int i)
+    {
         Point pc = location.add(vTo.scale(vpDistance));
         double rY = vpHeight / nY;
         double rX = vpWidth / nX;
@@ -58,10 +70,12 @@ public class Camera implements Cloneable
         double yI = -(i - (nY - 1) / 2.0) * rY;
 
         Point pIJ = pc;
-        if (!Util.isZero(xJ)) {
+        if (!Util.isZero(xJ))
+        {
             pIJ = pIJ.add(vRight.scale(xJ));
         }
-        if (!Util.isZero(yI)) {
+        if (!Util.isZero(yI))
+        {
             pIJ = pIJ.add(vUp.scale(yI));
         }
 
@@ -76,7 +90,7 @@ public class Camera implements Cloneable
      */
     public int getWidth()
     {
-        return this.resolutionX;
+        return this.nX;
     }
 
     /**
@@ -85,7 +99,7 @@ public class Camera implements Cloneable
      */
     public int getHeight()
     {
-        return this.resolutionY;
+        return this.nY;
     }
 
     /**
@@ -94,14 +108,167 @@ public class Camera implements Cloneable
      * @return cloned Camera object
      */
     @Override
-    protected Camera clone() {
-        try {
-            return (Camera) super.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new RuntimeException("Camera clone not supported", e);
+    public Camera clone()
+    {
+        try
+        {
+            Camera copy = (Camera) super.clone();
+
+            // Deep copy of vectors and point
+            if (location != null)
+                copy.location = new Point(location);
+            if (vTo != null)
+                copy.vTo = new Vector(vTo);
+            if (vUp != null)
+                copy.vUp = new Vector(vUp);
+            if (vRight != null)
+                copy.vRight = new Vector(vRight);
+
+            return copy;
+        }
+        catch (CloneNotSupportedException e)
+        {
+            Camera newCamera = new Camera();
+
+            newCamera.location = (location != null) ? new Point(location) : null;
+            newCamera.vTo = (vTo != null) ? new Vector(vTo) : null;
+            newCamera.vUp = (vUp != null) ? new Vector(vUp) : null;
+            newCamera.vRight = (vRight != null) ? new Vector(vRight) : null;
+            newCamera.vpDistance = vpDistance;
+            newCamera.vpWidth = vpWidth;
+            newCamera.vpHeight = vpHeight;
+            newCamera.nX = nX;
+            newCamera.nY = nY;
+
+            return newCamera;
         }
     }
 
+    /**
+     * Sets the ray tracer object directly.
+     *
+     * @param rayTracer an object of type RayTracerBase
+     * @return the Camera itself
+     */
+    public Camera setRayTracer(RayTracerBase rayTracer)
+    {
+        if (rayTracer == null)
+        {
+            throw new IllegalArgumentException("RayTracer cannot be null");
+        }
+        this.rayTracer = rayTracer;
+        return this;
+    }
+
+
+
+    /**
+     * Renders the image by tracing rays for each pixel.
+     * This method loops over all the pixels in the view plane
+     * and calls castRay to calculate and color each pixel.
+     *
+     * @return the Camera object for method chaining.
+     */
+    public Camera renderImage()
+    {
+        // Loop through each pixel in the image
+        for (int i = 0; i < nY; i++)
+        {
+            for (int j = 0; j < nX; j++)
+            {
+                // Call castRay to calculate the color and update the pixel
+                castRay(j, i);
+            }
+        }
+
+        // Return the Camera object for chaining
+        return this;
+    }
+
+    /**
+     * Draws a grid on the image.
+     * The grid will only color the lines, leaving the other pixels unchanged.
+     * The grid lines are drawn at regular intervals.
+     *
+     * @param color the color of the grid lines
+     * @param interval the interval between grid lines
+     * @return the Camera object itself
+     */
+    public Camera printGrid(int interval,Color color)
+    {
+        for (int i = 0; i < nY; i++)
+        {
+            for (int j = 0; j < nX; j++)
+            {
+                // Draw vertical lines at regular intervals
+                if (j % interval == 0)
+                {
+                    imageWriter.writePixel(j, i, color);
+                }
+                // Draw horizontal lines at regular intervals
+                else if (i % interval == 0)
+                {
+                    imageWriter.writePixel(j, i, color);
+                }
+            }
+        }
+
+        // Return the Camera object for chaining
+        return this;
+    }
+
+
+    /**
+     * Write the image to file
+     *
+     * @param fileName the name of the file (without extension)
+     * @return the Camera object itself
+     */
+    public Camera writeToImage(String fileName)
+    {
+        imageWriter.writeToImage(fileName);
+        return this;
+    }
+
+    /**
+     * Casts a ray through a specific pixel and calculates the color.
+     * This method is called for each pixel in the view plane.
+     *
+     * @param j pixel column index
+     * @param i pixel row index
+     */
+    private void castRay(int j, int i)
+    {
+        // Construct a ray through the pixel
+        Ray ray = constructRay(nX, nY, j, i);
+
+        // Calculate the color by tracing the ray
+        Color color = rayTracer.traceRay(ray);
+
+        // Write the color to the image
+        imageWriter.writePixel(j, i, color);
+    }
+
+    /**
+     * Sets the ImageWriter for the camera.
+     *
+     * @param imageWriter the ImageWriter object
+     * @return the Camera object itself (for chaining)
+     */
+    public Camera setImageWriter(ImageWriter imageWriter)
+    {
+        if (imageWriter == null) {
+            throw new IllegalArgumentException("ImageWriter cannot be null");
+        }
+        this.imageWriter = imageWriter;
+        return this;
+    }
+
+
+
+
+
+    //////////////////////////////
     /**
      * Builder class for Camera.
      */
@@ -112,7 +279,8 @@ public class Camera implements Cloneable
         /**
          * Default Builder constructor
          */
-        public Builder() {
+        public Builder()
+        {
             this.camera = new Camera();
         }
 
@@ -219,18 +387,27 @@ public class Camera implements Cloneable
 
         /**
          * Sets the resolution of the view plane.
-         * @param resolutionX horizontal resolution (pixels)
-         * @param resolutionY vertical resolution (pixels)
+         * @param nX horizontal resolution (pixels)
+         * @param nY vertical resolution (pixels)
          * @return the builder
          */
-        public Builder setResolution(int resolutionX, int resolutionY)
+        public Builder setResolution(int nX, int nY)
         {
-            if (resolutionX <= 0 || resolutionY <= 0)
+
+            if (nX <= 0 || nY <= 0)
             {
                 throw new IllegalArgumentException("Resolution values must be positive");
             }
-            camera.resolutionX = resolutionX;
-            camera.resolutionY = resolutionY;
+
+            camera.nX = nX;
+            camera.nY = nY;
+
+            camera.imageWriter = new ImageWriter(nX, nY);
+            if (camera.rayTracer == null)
+            {
+                camera.rayTracer = new SimpleRayTracer(null);
+            }
+
             return this;
         }
 
@@ -242,13 +419,24 @@ public class Camera implements Cloneable
         public Camera build()
         {
             // Check that required fields are set
-            if (camera.location == null) {
+            if (camera.location == null)
+            {
                 throw new java.util.MissingResourceException("Missing location", "Camera", "location");
             }
-            if (camera.vTo == null || camera.vUp == null) {
-                throw new java.util.MissingResourceException("Missing direction vectors", "Camera", "vTo/vUp");
+            if (camera.vTo == null || camera.vUp == null || camera.vRight ==null)
+            {
+                if (camera.vTo == null || camera.vUp == null)
+                {
+                    throw new java.util.MissingResourceException("Missing direction vectors", "Camera", "vTo/vUp");
+                }
+
+                if (camera.vRight == null)
+                {
+                    camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
+                }
             }
-            if (camera.vpWidth == 0 || camera.vpHeight == 0 || camera.vpDistance == 0) {
+            if (camera.vpWidth == 0 || camera.vpHeight == 0 || camera.vpDistance == 0)
+            {
                 throw new java.util.MissingResourceException("Missing view plane parameters", "Camera", "vpWidth/vpHeight/vpDistance");
             }
 
@@ -258,6 +446,18 @@ public class Camera implements Cloneable
 
             // Return a copy of the camera
             return camera.clone();
+        }
+
+        public Builder setRayTracer(Scene scene, RayTracerType rayTracerType)
+        {
+            if (rayTracerType == RayTracerType.SIMPLE)
+            {
+                camera.rayTracer = new SimpleRayTracer(scene);
+            } else
+            {
+                camera.rayTracer = null;
+            }
+            return this;
         }
     }
 }

@@ -94,4 +94,14 @@ public class Point
         if (this == obj) return true;
         return obj instanceof Point other && this.xyz.equals(other.xyz);
     }
+
+
+
+
+
+    // הוסף למחלקת Point - קונסטרקטור העתקה
+    public Point(Point other) {
+        this(other.xyz);
+    }
+
 }
