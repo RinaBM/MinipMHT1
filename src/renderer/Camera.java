@@ -47,8 +47,8 @@ public class Camera implements Cloneable
         vTo = null;
         vUp = null;
         vRight = null;
-        nX =0;
-        nY=0;
+        nX =1;
+        nY=1;
 
     }
 
