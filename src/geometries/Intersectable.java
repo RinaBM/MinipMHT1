@@ -3,8 +3,8 @@ import primitives.Point;
 import primitives.Ray;
 import java.util.List;
 
-public interface Intersectable
+public abstract interface Intersectable
 {
-  List<Point> findIntersections(Ray ray);
+  public List<Point> findIntersections(Ray ray);
 }
 
