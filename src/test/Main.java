@@ -55,7 +55,7 @@ public final class Main
                 .setVpSize(500, 500)
                 .setResolution(500, 500)
                 .build()
-                .setImageWriter(new ImageWriter(800, 500))
+                .setImageWriter(new ImageWriter(500, 500))
 
 
                 .setRayTracer(new SimpleRayTracer(scene));
