@@ -10,7 +10,7 @@ import static primitives.Util.alignZero;
  * The radius must be positive. The center is immutable.
  * @author Rina and Isca
  */
-public class Sphere extends RadialGeometry implements Intersectable
+public class Sphere extends RadialGeometry
 {
     final Point center;
 
@@ -37,39 +37,80 @@ public class Sphere extends RadialGeometry implements Intersectable
     Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
 
+//    @Override
+//    public List<Point> findIntersections(Ray ray)
+//    {
+//        Point p0 = ray.getP0();
+//        Vector v = ray.getDir();
+//        Point o = center;
+//
+//        Vector u;
+//        try {
+//            u = o.subtract(p0);
+//        } catch (IllegalArgumentException e)
+//        {
+//            // הקרן מתחילה במרכז הכדור
+//            return List.of(ray.getPoint(radius));
+//        }
+//
+//        double tm = alignZero(v.dotProduct(u));
+//        double d = alignZero(Math.sqrt(u.lengthSquared() - tm * tm));
+//        if (d >= radius) return null;
+//
+//        double th = alignZero(Math.sqrt(radius * radius - d * d));
+//        double t1 = alignZero(tm - th);
+//        double t2 = alignZero(tm + th);
+//
+//        if (t1 > 0 && t2 > 0)
+//            return List.of(ray.getPoint(t1), ray.getPoint(t2));
+//        if (t1 > 0)
+//            return List.of(ray.getPoint(t1));
+//        if (t2 > 0)
+//            return List.of(ray.getPoint(t2));
+//        return null;
+//    }
+
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
         Point p0 = ray.getP0();
         Vector v = ray.getDir();
         Point o = center;
 
         Vector u;
-        try {
+        try
+        {
             u = o.subtract(p0);
         } catch (IllegalArgumentException e)
         {
-            // הקרן מתחילה במרכז הכדור
-            return List.of(ray.getPoint(radius));
+            // הקרן מתחילה בדיוק ממרכז הכדור
+            return List.of(new Intersection(this, ray.getPoint(radius)));
         }
 
         double tm = alignZero(v.dotProduct(u));
-        double d = alignZero(Math.sqrt(u.lengthSquared() - tm * tm));
-        if (d >= radius) return null;
+        double dSquared = alignZero(u.lengthSquared() - tm * tm);
+        double rSquared = radius * radius;
 
-        double th = alignZero(Math.sqrt(radius * radius - d * d));
+        if (dSquared >= rSquared) return null;
+
+        double th = alignZero(Math.sqrt(rSquared - dSquared));
         double t1 = alignZero(tm - th);
         double t2 = alignZero(tm + th);
 
-        if (t1 > 0 && t2 > 0)
-            return List.of(ray.getPoint(t1), ray.getPoint(t2));
-        if (t1 > 0)
-            return List.of(ray.getPoint(t1));
-        if (t2 > 0)
-            return List.of(ray.getPoint(t2));
-        return null;
-    }
+        List<Intersection> result = null;
 
+        if (t1 > 0 && t2 > 0)
+            result = List.of(
+                    new Intersection(this, ray.getPoint(t1)),
+                    new Intersection(this, ray.getPoint(t2))
+            );
+        else if (t1 > 0)
+            result = List.of(new Intersection(this, ray.getPoint(t1)));
+        else if (t2 > 0)
+            result = List.of(new Intersection(this, ray.getPoint(t2)));
+
+        return result;
+    }
 
 
 

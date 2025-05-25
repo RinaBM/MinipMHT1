@@ -84,13 +84,46 @@ public class Polygon extends Geometry
 
 
 
+//    @Override
+//    public List<Point> findIntersections(Ray ray)
+//    {
+//        // בדיקה ראשונית עם המישור של המצולע
+//        List<Point> planeIntersections = plane.findIntersections(ray);
+//        if (planeIntersections == null) return null;
+//
+//        Point p0 = ray.getP0();
+//        Vector v = ray.getDir();
+//
+//        int size = vertices.size();
+//        Vector v1 = vertices.get(size - 1).subtract(p0);
+//        Vector v2 = vertices.get(0).subtract(p0);
+//
+//        Vector n = v1.crossProduct(v2).normalize();
+//        double sign = alignZero(v.dotProduct(n));
+//        if (isZero(sign)) return null;
+//
+//        boolean positive = sign > 0;
+//
+//        // לולאה שבודקת עבור כל זוג קודקודים
+//        for (int i = 1; i < size; ++i)
+//        {
+//            v1 = v2;
+//            v2 = vertices.get(i).subtract(p0);
+//            n = v1.crossProduct(v2).normalize();
+//            sign = alignZero(v.dotProduct(n));
+//            if (isZero(sign) || (sign > 0) != positive) return null;
+//        }
+//
+//        return planeIntersections;
+//    }
+
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
-        // בדיקה ראשונית עם המישור של המצולע
         List<Point> planeIntersections = plane.findIntersections(ray);
         if (planeIntersections == null) return null;
 
+        Point p = planeIntersections.get(0); // כי במצולע תמיד תהיה מקסימום אחת
         Point p0 = ray.getP0();
         Vector v = ray.getDir();
 
@@ -100,22 +133,19 @@ public class Polygon extends Geometry
 
         Vector n = v1.crossProduct(v2).normalize();
         double sign = alignZero(v.dotProduct(n));
-        if (isZero(sign)) return null;
-
+        if (sign == 0) return null;
         boolean positive = sign > 0;
 
-        // לולאה שבודקת עבור כל זוג קודקודים
         for (int i = 1; i < size; ++i)
         {
             v1 = v2;
             v2 = vertices.get(i).subtract(p0);
             n = v1.crossProduct(v2).normalize();
             sign = alignZero(v.dotProduct(n));
-            if (isZero(sign) || (sign > 0) != positive) return null;
+            if (sign == 0 || positive != (sign > 0)) return null;
         }
 
-        return planeIntersections;
+        return List.of(new Intersection(this, p));
     }
-
 
 }

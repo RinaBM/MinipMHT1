@@ -1,4 +1,8 @@
 package scene;
+//import lighting.LightSource;
+
+import java.util.LinkedList;
+import java.util.List;
 
 import lighting.AmbientLight;
 import geometries.Geometries;
@@ -8,10 +12,12 @@ import primitives.Color;
  * Scene class representing a 3D scene.
  * This is a Plain Data Structure (PDS) with public fields and builder-like setters.
  */
-public class Scene {
+public class Scene
+{
     public String name;
     public Color background;
     public AmbientLight ambientLight;
+    //public List<LightSource> lights = new LinkedList<>();
     public Geometries geometries = new Geometries();
 
     /**
@@ -30,7 +36,8 @@ public class Scene {
      * @param background the background color
      * @return the current Scene instance
      */
-    public Scene setBackground(Color background) {
+    public Scene setBackground(Color background)
+    {
         this.background = background;
         return this;
     }

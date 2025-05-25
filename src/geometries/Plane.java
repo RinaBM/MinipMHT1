@@ -14,7 +14,7 @@ import java.util.List;
  * The normal is calculated using the cross product of two edge vectors.
  * @author Isca and Rina
  */
-public class Plane extends Geometry implements Intersectable
+public class Plane extends Geometry
 {
 
     private final Point q0;
@@ -71,8 +71,26 @@ public class Plane extends Geometry implements Intersectable
         return normal;
     }
 
+//    @Override
+//    public List<Point> findIntersections(Ray ray)
+//    {
+//        if (q0.equals(ray.getP0())) return null;
+//
+//        Vector v = ray.getDir();
+//        Point p0 = ray.getP0();
+//
+//        double nv = normal.dotProduct(v);
+//        if (isZero(nv)) return null; // הקרן מקבילה למישור
+//
+//        Vector u = q0.subtract(p0);
+//        double t = alignZero(normal.dotProduct(u) / nv);
+//        if (t <= 0) return null;
+//
+//        return List.of(ray.getPoint(t));
+//    }
+
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
         if (q0.equals(ray.getP0())) return null;
 
@@ -86,7 +104,9 @@ public class Plane extends Geometry implements Intersectable
         double t = alignZero(normal.dotProduct(u) / nv);
         if (t <= 0) return null;
 
-        return List.of(ray.getPoint(t));
+        Point intersectionPoint = ray.getPoint(t);
+        return List.of(new Intersection(this, intersectionPoint));
     }
+
 
 }

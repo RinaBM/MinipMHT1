@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * A collection of geometric objects that can be intersected by a ray.
  */
-public class Geometries implements Intersectable
+public class Geometries extends Intersectable
 {
 
     /** List of geometric objects */
@@ -43,21 +43,44 @@ public class Geometries implements Intersectable
      * @param ray the ray
      * @return null
      */
+//    @Override
+//    public List<Point> findIntersections(Ray ray)
+//    {
+//        List<Point> result = new ArrayList<>();
+//
+//        for (Intersectable item : geometries)
+//        {
+//            List<Point> intersections = item.findIntersections(ray);
+//            if (intersections != null) {
+//                result.addAll(intersections);
+//            }
+//        }
+//
+//        return result.isEmpty() ? null : result;
+//    }
+
+
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
-        List<Point> result = new ArrayList<>();
+        List<Intersection> result = null;
 
         for (Intersectable item : geometries)
         {
-            List<Point> intersections = item.findIntersections(ray);
-            if (intersections != null) {
+            List<Intersection> intersections = item.calculateIntersections(ray);
+            if (intersections != null)
+            {
+                if (result == null)
+                {
+                    result = new LinkedList<>();
+                }
                 result.addAll(intersections);
             }
         }
 
-        return result.isEmpty() ? null : result;
+        return result;
     }
+
 
 
 

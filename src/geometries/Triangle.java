@@ -26,9 +26,38 @@ public class Triangle extends Polygon
     }
     //Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
+//    @Override
+//    public List<Point> findIntersections(Ray ray)
+//    {
+//        List<Point> intersections = plane.findIntersections(ray);
+//        if (intersections == null) return null;
+//
+//        Point p0 = ray.getP0();
+//        Vector v = ray.getDir();
+//
+//        Vector v1 = vertices.get(0).subtract(p0);
+//        Vector v2 = vertices.get(1).subtract(p0);
+//        Vector v3 = vertices.get(2).subtract(p0);
+//
+//
+//        Vector n1 = v1.crossProduct(v2).normalize();
+//        Vector n2 = v2.crossProduct(v3).normalize();
+//        Vector n3 = v3.crossProduct(v1).normalize();
+//
+//        double s1 = alignZero(v.dotProduct(n1));
+//        double s2 = alignZero(v.dotProduct(n2));
+//        double s3 = alignZero(v.dotProduct(n3));
+//
+//        if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0))
+//        {
+//            return intersections;
+//        }
+//
+//        return null;
+//    }
+
     @Override
-    public List<Point> findIntersections(Ray ray)
-    {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Point> intersections = plane.findIntersections(ray);
         if (intersections == null) return null;
 
@@ -39,7 +68,6 @@ public class Triangle extends Polygon
         Vector v2 = vertices.get(1).subtract(p0);
         Vector v3 = vertices.get(2).subtract(p0);
 
-
         Vector n1 = v1.crossProduct(v2).normalize();
         Vector n2 = v2.crossProduct(v3).normalize();
         Vector n3 = v3.crossProduct(v1).normalize();
@@ -48,13 +76,13 @@ public class Triangle extends Polygon
         double s2 = alignZero(v.dotProduct(n2));
         double s3 = alignZero(v.dotProduct(n3));
 
-        if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0))
-        {
-            return intersections;
+        if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0)) {
+            return List.of(new Intersection(this, intersections.get(0)));
         }
 
         return null;
     }
+
 
 
 }

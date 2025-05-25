@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SphereTests
 {
 
-    Sphere sphere = new Sphere(new Point(1, 0, 0), 1);
+    Sphere sphere = new Sphere(new Point(1, 0, 0),1);
 
     // ============ Equivalence Partitions Tests ==============
 
@@ -143,7 +143,7 @@ class SphereTests
     @Test
     void testGetNormal()
     {
-        Sphere sphere = new Sphere(new Point(0, 0, 0), 1);
+        Sphere sphere = new Sphere(new Point(0, 0, 0),1);
 
         // TC01: Point on the positive X-axis
         Point p1 = new Point(1, 0, 0);
