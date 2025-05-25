@@ -42,6 +42,7 @@ import static primitives.Util.isZero;
  */
 public final class Main
 {
+
     /**
      * Renders an image based on an XML scene
      */
