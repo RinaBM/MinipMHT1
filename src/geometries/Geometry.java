@@ -1,4 +1,5 @@
 package geometries;
+import primitives.Color;
 import primitives.Point;
 import primitives.Vector;
 
@@ -10,6 +11,23 @@ import primitives.Vector;
  */
 public abstract class Geometry implements Intersectable
 {
+    /**
+     * The color of the geometry.
+     */
+    protected Color emission = Color.BLACK;
+    public Color getEmission()
+    {
+        return emission;
+    }
+    public Geometry setEmission(Color emission)
+    {
+        this.emission = emission;
+        return this;
+    }
+
+
+
+
 
     /**
      * Returns the normal vector to the geometry at the given point.

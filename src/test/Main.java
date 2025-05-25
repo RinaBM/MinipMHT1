@@ -1,4 +1,25 @@
 package test;
+
+import primitives.Color;
+import primitives.Point;
+import primitives.Vector;
+import primitives.Double3;
+
+import renderer.Camera;
+import renderer.ImageWriter;
+import renderer.RayTracerType;
+
+import renderer.SimpleRayTracer;
+import scene.Scene;
+import scene.SceneBuilder;
+
+
+import static java.lang.System.out;
+
+import static primitives.Util.isZero;
+
+//import primitives.*;
+
 /**
  * Isca Sagron 324091214
  * Email: iscasagron@gmail.com
@@ -14,11 +35,6 @@ package test;
  *
  */
 
-import static java.lang.System.out;
-
-import static primitives.Util.isZero;
-
-import primitives.*;
 
 /**
  * Test program for the 1st stage
@@ -26,6 +42,32 @@ import primitives.*;
  */
 public final class Main
 {
+    /**
+     * Renders an image based on an XML scene
+     */
+    private static void renderXmlScene() {
+        Scene scene = SceneBuilder.fromXML("resources/renderTestTwoColors.xml");
+
+        Camera camera = Camera.getBuilder()
+                .setLocation(new Point(0, 0, 0))
+                .setDirection(new Vector(0, 0, -1), new Vector(0, 1, 0))
+                .setVpDistance(100)
+                .setVpSize(500, 500)
+                .setResolution(500, 500)
+                .build()
+                .setImageWriter(new ImageWriter(800, 500))
+
+
+                .setRayTracer(new SimpleRayTracer(scene));
+
+
+        camera.renderImage()
+                .printGrid(100, new Color(255, 255, 0)) // Yellow grid
+                .writeToImage("xml-scene");
+    }
+
+
+
     /** A point for tests at (1,2,3) */
     private static final Point  P1          = new Point(1, 2, 3);
     /** A point for tests at (2,4,6) */
@@ -49,11 +91,17 @@ public final class Main
      * @param args irrelevant here
      */
     public static void main(String[] args) {
+        // Original tests
         pointTests();
         vectorDoubleOperationTests();
         vectorSingleOperationTests();
+
+        // Render image from XML scene (bonus)
+        renderXmlScene();
+
         out.println("If there were no any other outputs - all tests succeeded!");
     }
+
 
     /**
      * Method for testing operations on points

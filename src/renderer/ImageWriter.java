@@ -14,7 +14,7 @@ import primitives.Color;
  * size and resolution
  * @author Dan
  */
-final class ImageWriter {
+public final class ImageWriter {
     /** Horizontal resolution of the image - number of pixels in row */
     private final int           nX;
     /** Vertical resolution of the image - number of pixels in column */
@@ -35,7 +35,10 @@ final class ImageWriter {
      * @param nX amount of pixels by Width
      * @param nY amount of pixels by height
      */
-    ImageWriter(int nX, int nY) {
+
+
+    public ImageWriter(int nX, int nY) {
+
         this.nX = nX;
         this.nY = nY;
 
