@@ -16,26 +16,6 @@ public class SimpleRayTracer extends RayTracerBase
     }
 
 
-//    @Override
-//    public Color traceRay(Ray ray)
-//    {
-//        var intersections = scene.geometries.findIntersections(ray);
-//        if (intersections == null || intersections.isEmpty())
-//        {
-//            return scene.background;
-//        }
-//        Point closestPoint = ray.findClosestPoint(intersections);
-//        return calcColor(closestPoint);
-//    }
-
-//    @Override
-//    public Color traceRay(Ray ray)
-//    {
-//        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
-//        Intersection closest = ray.findClosestIntersection(intersections);
-//        return closest == null ? scene.background : calcColor(closest);
-//    }
-
     @Override
     public Color traceRay(Ray ray)
     {
@@ -49,18 +29,23 @@ public class SimpleRayTracer extends RayTracerBase
         }
     }
 
-//    private Color calcColor(Point point)
-//    {
-//        return scene.ambientLight.getIntensity();
-//    }
 
     private Color calcColor(Intersection intersection)
     {
         Color baseColor = intersection.geometry.getEmission(); // צבע זרחני
 
         // אם אין emission, השתמש בשחור
-        if (baseColor == null) {
+        if (baseColor == null)
+        {
             baseColor = Color.BLACK;
+        }
+
+        // הוספת תאורה סביבתית
+        if (scene.ambientLight != null)
+        {
+            Color ambientLight = scene.ambientLight.getIntensity();
+            Color ambientReflection = ambientLight.scale(intersection.geometry.getMaterial().kA);
+            baseColor = baseColor.add(ambientReflection);
         }
 
         return baseColor;

@@ -1,55 +1,6 @@
-//package renderer;
-//
-//import org.junit.jupiter.api.Test;
-//import geometries.*;
-//import lighting.AmbientLight;
-//import primitives.*;
-//import scene.Scene;
-//
-//
-//public class RenderTests {
-//
-//    public RenderTests() {}
-//
-//    private final Camera.Builder camera = Camera.getBuilder()
-//            .setLocation(Point.ZERO)
-//            .setDirection(new Point(0, 0, -1), Vector.AXIS_Y)
-//            .setVpDistance(100)
-//            .setVpSize(500, 500);
-//
-//    @Test
-//    public void renderTwoColorTest() {
-//        Scene scene = new Scene("Two color")
-//                .setBackground(new Color(75, 127, 90)) // #ABCEE2 - צבע רקע
-//                .setAmbientLight(new AmbientLight(new Color(255, 191, 191))); // #BF8351 - צבע צורות
-//
-//        scene.geometries.add(
-//                new Sphere(new Point(0, 0, -100), 50d),
-//                new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100)),
-//                new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100)),
-//                new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100))
-//        );
-//
-//        Camera cam = camera
-//                .setResolution(1000, 1000)
-//                .build()
-//                .setImageWriter(new ImageWriter(1000, 1000))
-//                .setRayTracer(new SimpleRayTracer(scene));
-//
-//        cam.renderImage()
-//                .printGrid(100, new Color(255, 255, 0)) // #EAEAEA - צבע גריד
-//                .writeToImage("Two color render test");
-//    }
-//}
-//
-
-
 package renderer;
-
 import static java.awt.Color.*;
-
 import org.junit.jupiter.api.Test;
-
 import geometries.Sphere;
 import geometries.Triangle;
 import lighting.AmbientLight;
@@ -60,7 +11,8 @@ import scene.Scene;
  * Test rendering a basic image
  * @author Dan
  */
-class RenderTests {
+class RenderTests
+{
     /** Default constructor to satisfy JavaDoc generator */
     RenderTests() { /* to satisfy JavaDoc generator */ }
 
@@ -75,7 +27,8 @@ class RenderTests {
      * grid
      */
     @Test
-    void renderTwoColorTest() {
+    void renderTwoColorTest()
+    {
         Scene scene = new Scene("Two color").setBackground(new Color(75, 127, 90))
                 .setAmbientLight(new AmbientLight(new Color(255, 191, 191)));
         scene.geometries //
@@ -103,7 +56,8 @@ class RenderTests {
      * bodies and render it into a png image with a grid
      */
     @Test
-    void renderMultiColorTest() {
+    void renderMultiColorTest()
+    {
         Scene scene = new Scene("Multi color").setAmbientLight(new AmbientLight(new Color(51, 51, 51)));
         scene.geometries //
                 .add(// center
@@ -129,7 +83,8 @@ class RenderTests {
 
     /** Test for XML based scene - for bonus */
     @Test
-    void basicRenderXml() {
+    void basicRenderXml()
+    {
         Scene scene = new Scene("Using XML");
         // enter XML file name and parse from XML file into scene object instead of the
         // new Scene above,
@@ -148,7 +103,8 @@ class RenderTests {
 
     /** Test for JSON based scene - for bonus */
     @Test
-    void basicRenderJson() {
+    void basicRenderJson()
+    {
         Scene scene = new Scene("Using Json");
         // enter XML file name and parse from JSON file into scene object instead of the
         // new Scene above,
@@ -163,6 +119,40 @@ class RenderTests {
                 .renderImage() //
                 .printGrid(100, new Color(YELLOW)) //
                 .writeToImage("xml render test");
+    }
+
+    /**
+     * Produce a scene with basic 3D model using material ambient light reflection
+     * and render it into a png image with a grid
+     */
+    @Test
+    void renderMaterialAmbientTest()
+    {
+        Scene scene = new Scene("Material Ambient Test")
+                .setBackground(new Color(75, 127, 90))
+                .setAmbientLight(new AmbientLight(new Color(WHITE))); // תאורה סביבתית לבנה
+
+        scene.geometries
+                .add(// center - כדור עם חומר אפור
+                        new Sphere(new Point(0, 0, -100), 50d)
+                                .setMaterial(new Material().setKd(new Double3(0.4))),
+                        // up left - משולש ירוק
+                        new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100))
+                                .setMaterial(new Material().setKd(new Double3(0, 0.8, 0))),
+                        // down left - משולש אדום
+                        new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100))
+                                .setMaterial(new Material().setKd(new Double3(0.8, 0, 0))),
+                        // down right - משולש כחול
+                        new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100))
+                                .setMaterial(new Material().setKd(new Double3(0, 0, 0.8))));
+
+        camera
+                .setRayTracer(scene, RayTracerType.SIMPLE)
+                .setResolution(1000, 1000)
+                .build()
+                .renderImage()
+                .printGrid(100, new Color(WHITE))
+                .writeToImage("material ambient test");
     }
 }
 
