@@ -7,10 +7,10 @@ package primitives;
 
 public class Point
 {
-    protected final Double3 xyz;
-
     /** The origin point (0,0,0) */
     public static final Point ZERO = new Point(0, 0, 0);
+
+    protected final Double3 xyz;
 
     /**
      * Constructs a point with three coordinate values.
@@ -94,12 +94,6 @@ public class Point
         if (this == obj) return true;
         return obj instanceof Point other && this.xyz.equals(other.xyz);
     }
-
-
-
-
-
-    // הוסף למחלקת Point - קונסטרקטור העתקה
     public Point(Point other) {
         this(other.xyz);
     }

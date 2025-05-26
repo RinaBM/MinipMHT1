@@ -124,6 +124,9 @@ public class Camera implements Cloneable
             if (vRight != null)
                 copy.vRight = new Vector(vRight);
 
+            copy.rayTracer = this.rayTracer;
+            copy.imageWriter = this.imageWriter;
+
             return copy;
         }
         catch (CloneNotSupportedException e)
@@ -139,6 +142,9 @@ public class Camera implements Cloneable
             newCamera.vpHeight = vpHeight;
             newCamera.nX = nX;
             newCamera.nY = nY;
+
+            newCamera.rayTracer = this.rayTracer;
+            newCamera.imageWriter = this.imageWriter;
 
             return newCamera;
         }
@@ -171,6 +177,11 @@ public class Camera implements Cloneable
      */
     public Camera renderImage()
     {
+//        if (rayTracer == null)
+//        {
+//            throw new IllegalStateException("RayTracer must be set before rendering");
+//        }
+
         // Loop through each pixel in the image
         for (int i = 0; i < nY; i++)
         {
@@ -403,10 +414,11 @@ public class Camera implements Cloneable
             camera.nY = nY;
 
             camera.imageWriter = new ImageWriter(nX, nY);
-            if (camera.rayTracer == null)
-            {
-                camera.rayTracer = new SimpleRayTracer(null);
-            }
+            //if (camera.rayTracer == null)
+            //{
+               // camera.rayTracer = new SimpleRayTracer(null);
+            //}
+
 
             return this;
         }
@@ -443,6 +455,14 @@ public class Camera implements Cloneable
             // Calculate right vector and normalize all vectors
             camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
             camera.vUp = camera.vRight.crossProduct(camera.vTo).normalize();
+
+//            // If rayTracer wasn't set, create default or throw exception
+//            if (camera.rayTracer == null)
+//            {
+//                throw new IllegalStateException("RayTracer must be set before building camera");
+//            }
+
+
 
             // Return a copy of the camera
             return camera.clone();

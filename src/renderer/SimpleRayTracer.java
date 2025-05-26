@@ -1,63 +1,54 @@
 package renderer;
-
+import java.util.List;
 import primitives.Color;
 import primitives.Ray;
 import scene.Scene;
 import primitives.Point;
+import geometries.Intersectable. Intersection;
 
-/**
- * SimpleRayTracer is a basic ray tracer implementation that supports
- * ambient light only. It traces rays and determines their resulting color
- * based on the closest intersection and the ambient light in the scene.
- */
+
 public class SimpleRayTracer extends RayTracerBase
 {
-
-    /**
-     * Constructor for SimpleRayTracer.
-     * Initializes the ray tracer with the provided scene.
-     *
-     * @param scene the scene to render
-     */
 
     public SimpleRayTracer(Scene scene)
     {
         super(scene);
     }
 
-    /**
-     * Traces a single ray through the scene.
-     * Returns the background color if there are no intersections.
-     * Otherwise, returns the ambient light at the closest intersection point.
-     *
-     * @param ray the ray to trace
-     * @return the resulting color for the ray
-     */
 
     @Override
     public Color traceRay(Ray ray)
     {
-        var intersections = scene.geometries.findIntersections(ray);
-        if (intersections == null || intersections.isEmpty())
-        {
-            return scene.background;
+        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        Intersection closest = ray.findClosestIntersection(intersections);
+
+        if (closest == null) {
+            return Color.BLACK; // תמיד החזר שחור אם אין intersection
+        } else {
+            return calcColor(closest);
         }
-        Point closestPoint = ray.findClosestPoint(intersections);
-        return calcColor(closestPoint);
     }
 
-    /**
-     * Calculates the color at a given point.
-     * In this implementation, it returns only the ambient light.
-     *
-     * @param point the point on the geometry
-     * @return the color at the point (ambient light)
-     */
 
-    private Color calcColor(Point point)
+    private Color calcColor(Intersection intersection)
     {
-        return scene.ambientLight.getIntensity();
-    }
+        Color baseColor = intersection.geometry.getEmission(); // צבע זרחני
 
+        // אם אין emission, השתמש בשחור
+        if (baseColor == null)
+        {
+            baseColor = Color.BLACK;
+        }
+
+        // הוספת תאורה סביבתית
+        if (scene.ambientLight != null)
+        {
+            Color ambientLight = scene.ambientLight.getIntensity();
+            Color ambientReflection = ambientLight.scale(intersection.geometry.getMaterial().kA);
+            baseColor = baseColor.add(ambientReflection);
+        }
+
+        return baseColor;
+    }
 
 }

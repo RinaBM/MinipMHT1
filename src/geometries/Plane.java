@@ -4,9 +4,7 @@ import primitives.Ray;
 import primitives.Vector;
 import static primitives.Util.alignZero;
 import static primitives.Util.isZero;
-
 import java.util.List;
-
 
 /**
  * Plane class represents a three-dimensional plane in space.
@@ -14,7 +12,7 @@ import java.util.List;
  * The normal is calculated using the cross product of two edge vectors.
  * @author Isca and Rina
  */
-public class Plane extends Geometry implements Intersectable
+public class Plane extends Geometry
 {
 
     private final Point q0;
@@ -71,8 +69,16 @@ public class Plane extends Geometry implements Intersectable
         return normal;
     }
 
+    /**
+     * Calculates the intersection point between a ray and the plane, if it exists.
+     * This includes checking for ray-plane parallelism and ensuring the intersection
+     * point lies in the positive direction of the ray.
+     *
+     * @param ray the ray to check intersection with the plane
+     * @return a list with one {@link Intersection} if intersection exists, or {@code null} otherwise.
+     */
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
         if (q0.equals(ray.getP0())) return null;
 
@@ -86,7 +92,8 @@ public class Plane extends Geometry implements Intersectable
         double t = alignZero(normal.dotProduct(u) / nv);
         if (t <= 0) return null;
 
-        return List.of(ray.getPoint(t));
+        Point intersectionPoint = ray.getPoint(t);
+        return List.of(new Intersection(this, intersectionPoint));
     }
 
 }

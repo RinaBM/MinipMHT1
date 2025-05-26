@@ -61,7 +61,7 @@ public class SceneBuilder {
                         case "sphere":
                             Point center = parsePoint(e.getAttribute("center"));
                             double radius = Double.parseDouble(e.getAttribute("radius"));
-                            geometries.add(new Sphere(center, radius));
+                            geometries.add(new Sphere(center,radius));
                             break;
                         case "triangle":
                             Point p0 = parsePoint(e.getAttribute("p0"));

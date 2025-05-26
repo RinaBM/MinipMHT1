@@ -2,6 +2,8 @@ package primitives;
 import java.util.List;
 
 import static primitives.Util.isZero;
+import geometries.Intersectable.Intersection;
+
 
 /**
  * Ray represents a half-line (a ray) in 3D space defined by a starting point and a direction vector.
@@ -82,22 +84,69 @@ public class Ray
      * @param points the list of points to check
      * @return the closest point to the ray's origin, or null if the list is null or empty
      */
-    public Point findClosestPoint(List<Point> points)
-    {
+//    public Point findClosestPoint(List<Point> points)
+//    {
+//        if (points == null || points.isEmpty()) return null;
+//        Point closest = points.get(0);
+//        double minDist = closest.distance(this.head);
+//        for (Point p : points)
+//        {
+//            double dist = p.distance(this.head);
+//            if (dist < minDist)
+//            {
+//                minDist = dist;
+//                closest = p;
+//            }
+//        }
+//        return closest;
+//    }
+
+
+    /// //מה שנתנו בהוראות אבל קדחת:)
+//    public Point findClosestPoint(List<Point> points)
+//    {
+//        return points == null ? null
+//                : findClosestIntersection(points.stream().map(p -> new Intersection(null, p)).toList()).point;
+//    }
+
+    public Point findClosestPoint(List<Point> points) {
         if (points == null || points.isEmpty()) return null;
-        Point closest = points.get(0);
-        double minDist = closest.distance(this.head);
-        for (Point p : points)
+
+        Intersection closest = findClosestIntersection(
+                points.stream().map(p -> new Intersection(null, p)).toList()
+        );
+
+        return closest == null ? null : closest.point;
+    }
+
+
+    /**
+     * Finds the closest intersection to the ray's origin from a list of intersections.
+     *
+     * @param intersections list of {@link Intersection} objects
+     * @return the closest {@link Intersection} to the ray origin, or null if the list is empty or null
+     */
+    public Intersection findClosestIntersection(List<Intersection> intersections)
+    {
+        if (intersections == null || intersections.isEmpty()) return null;
+
+        Point head = this.head;
+        double minDistance = Double.POSITIVE_INFINITY;
+        Intersection closest = null;
+
+        for (Intersection inter : intersections)
         {
-            double dist = p.distance(this.head);
-            if (dist < minDist)
+            double distance = head.distance(inter.point);
+            if (distance < minDistance)
             {
-                minDist = dist;
-                closest = p;
+                minDistance = distance;
+                closest = inter;
             }
         }
+
         return closest;
     }
+
 
 }
 

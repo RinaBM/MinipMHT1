@@ -4,7 +4,6 @@ import java.util.List;
 import primitives.Ray;
 import primitives.Vector;
 import static primitives.Util.alignZero;
-import primitives.Util;
 
 /**
  * Triangle represents a triangle in 3D space defined by 3 vertices.
@@ -24,10 +23,19 @@ public class Triangle extends Polygon
     {
         super(p1, p2, p3);
     }
-    //Plane plane = new Plane(new Point(0, 0, 1), new Point(1, 0, 1), new Point(0, 1, 1));
 
+    /**
+     * Calculates the intersection point between a ray and the triangle, if it exists.
+     * First, the intersection with the triangle's plane is found.
+     * Then, the method checks whether the intersection point lies inside the triangle
+     * using vector cross-products and dot-products to verify consistent orientation.
+     *
+     * @param ray the ray to check intersection with the triangle
+     * @return a list with one {@link Intersection} object if the ray intersects the triangle,
+     *         or {@code null} if there is no intersection or it lies outside the triangle bounds.
+     */
     @Override
-    public List<Point> findIntersections(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
         List<Point> intersections = plane.findIntersections(ray);
         if (intersections == null) return null;
@@ -39,7 +47,6 @@ public class Triangle extends Polygon
         Vector v2 = vertices.get(1).subtract(p0);
         Vector v3 = vertices.get(2).subtract(p0);
 
-
         Vector n1 = v1.crossProduct(v2).normalize();
         Vector n2 = v2.crossProduct(v3).normalize();
         Vector n3 = v3.crossProduct(v1).normalize();
@@ -50,11 +57,10 @@ public class Triangle extends Polygon
 
         if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0))
         {
-            return intersections;
+            return List.of(new Intersection(this, intersections.get(0)));
         }
 
         return null;
     }
-
 
 }
