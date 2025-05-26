@@ -43,23 +43,6 @@ public class Geometries extends Intersectable
      * @param ray the ray
      * @return null
      */
-//    @Override
-//    public List<Point> findIntersections(Ray ray)
-//    {
-//        List<Point> result = new ArrayList<>();
-//
-//        for (Intersectable item : geometries)
-//        {
-//            List<Point> intersections = item.findIntersections(ray);
-//            if (intersections != null) {
-//                result.addAll(intersections);
-//            }
-//        }
-//
-//        return result.isEmpty() ? null : result;
-//    }
-
-
     @Override
     protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
@@ -80,27 +63,5 @@ public class Geometries extends Intersectable
 
         return result;
     }
-
-
-
-
-    /** קוד קודם
-    @Override
-    public List<Point> findIntersections(Ray ray) {
-        List<Point> result = null;
-
-        for (Intersectable item : geometries) {
-            List<Point> intersections = item.findIntersections(ray);
-            if (intersections != null) {
-                if (result == null) {
-                    result = new ArrayList<>();
-                }
-                result.addAll(intersections);
-            }
-        }
-
-        return result;
-    }
-*/
 
 }

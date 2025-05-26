@@ -1,4 +1,3 @@
-// --- קוד Refactoring למחלקה Intersectable ---
 
 package geometries;
 

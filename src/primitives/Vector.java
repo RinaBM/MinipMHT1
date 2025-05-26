@@ -8,6 +8,11 @@ import static primitives.Util.isZero;
 public class Vector extends Point
 {
 
+    // Standard axis vectors
+    public static final Vector AXIS_X = new Vector(1, 0, 0);
+    public static final Vector AXIS_Y = new Vector(0, 1, 0);
+    public static final Vector AXIS_Z = new Vector(0, 0, 1);
+
     /**
      * Constructs a vector from three coordinate values.
      * @param x x-component
@@ -152,15 +157,8 @@ public class Vector extends Point
     {
         return Util.isZero(this.dotProduct(other));
     }
-    // Standard axis vectors
-    public static final Vector AXIS_X = new Vector(1, 0, 0);
-    public static final Vector AXIS_Y = new Vector(0, 1, 0);
-    public static final Vector AXIS_Z = new Vector(0, 0, 1);
 
 
-    // הוסף למחלקת Vector - קונסטרקטור העתקה
-    public Vector(Vector other) {
-        this(other.xyz); // או this(other.getX(), other.getY(), other.getZ());
-    }
+    public Vector(Vector other) {this(other.xyz);}
 
 }

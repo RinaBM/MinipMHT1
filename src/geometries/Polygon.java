@@ -38,7 +38,8 @@ public class Polygon extends Geometry
      *                                  <li>The polygon is concave (not convex)</li>
      *                                  </ul>
      */
-    public Polygon(Point... vertices) {
+    public Polygon(Point... vertices)
+    {
         if (vertices.length < 3)
             throw new IllegalArgumentException("A polygon can't have less than 3 vertices");
         this.vertices = List.of(vertices);
@@ -81,42 +82,16 @@ public class Polygon extends Geometry
 
 
 
-
-
-
-//    @Override
-//    public List<Point> findIntersections(Ray ray)
-//    {
-//        // בדיקה ראשונית עם המישור של המצולע
-//        List<Point> planeIntersections = plane.findIntersections(ray);
-//        if (planeIntersections == null) return null;
-//
-//        Point p0 = ray.getP0();
-//        Vector v = ray.getDir();
-//
-//        int size = vertices.size();
-//        Vector v1 = vertices.get(size - 1).subtract(p0);
-//        Vector v2 = vertices.get(0).subtract(p0);
-//
-//        Vector n = v1.crossProduct(v2).normalize();
-//        double sign = alignZero(v.dotProduct(n));
-//        if (isZero(sign)) return null;
-//
-//        boolean positive = sign > 0;
-//
-//        // לולאה שבודקת עבור כל זוג קודקודים
-//        for (int i = 1; i < size; ++i)
-//        {
-//            v1 = v2;
-//            v2 = vertices.get(i).subtract(p0);
-//            n = v1.crossProduct(v2).normalize();
-//            sign = alignZero(v.dotProduct(n));
-//            if (isZero(sign) || (sign > 0) != positive) return null;
-//        }
-//
-//        return planeIntersections;
-//    }
-
+    /**
+     * Calculates the intersection point between a ray and the polygon, if it exists.
+     * First, the method finds the intersection point with the associated plane.
+     * Then, it verifies that the point lies within the polygon bounds using
+     * vector orientation tests based on cross-products and dot-products.
+     *
+     * @param ray the ray to check intersection with the polygon
+     * @return a list containing a single {@link Intersection} object if the ray intersects
+     *         inside the polygon, or {@code null} otherwise.
+     */
     @Override
     protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {

@@ -47,12 +47,6 @@ public class Tube extends RadialGeometry
         return point.subtract(o).normalize();
     }
 
-//    @Override
-//    public List<Point> findIntersections(Ray ray)
-//    {
-//        return null;
-//    }
-
     @Override
     protected List<Intersection> calculateIntersectionsHelper(Ray ray) {return null;}
 

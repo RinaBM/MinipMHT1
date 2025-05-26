@@ -4,9 +4,7 @@ import primitives.Ray;
 import primitives.Vector;
 import static primitives.Util.alignZero;
 import static primitives.Util.isZero;
-
 import java.util.List;
-
 
 /**
  * Plane class represents a three-dimensional plane in space.
@@ -71,24 +69,14 @@ public class Plane extends Geometry
         return normal;
     }
 
-//    @Override
-//    public List<Point> findIntersections(Ray ray)
-//    {
-//        if (q0.equals(ray.getP0())) return null;
-//
-//        Vector v = ray.getDir();
-//        Point p0 = ray.getP0();
-//
-//        double nv = normal.dotProduct(v);
-//        if (isZero(nv)) return null; // הקרן מקבילה למישור
-//
-//        Vector u = q0.subtract(p0);
-//        double t = alignZero(normal.dotProduct(u) / nv);
-//        if (t <= 0) return null;
-//
-//        return List.of(ray.getPoint(t));
-//    }
-
+    /**
+     * Calculates the intersection point between a ray and the plane, if it exists.
+     * This includes checking for ray-plane parallelism and ensuring the intersection
+     * point lies in the positive direction of the ray.
+     *
+     * @param ray the ray to check intersection with the plane
+     * @return a list with one {@link Intersection} if intersection exists, or {@code null} otherwise.
+     */
     @Override
     protected List<Intersection> calculateIntersectionsHelper(Ray ray)
     {
@@ -107,6 +95,5 @@ public class Plane extends Geometry
         Point intersectionPoint = ray.getPoint(t);
         return List.of(new Intersection(this, intersectionPoint));
     }
-
 
 }
