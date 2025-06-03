@@ -91,13 +91,13 @@ class LightsTests {
           //  .setMaterial(material);
     /** The first triangle in appropriate tests */
     private final Geometry       triangle2               = new Triangle(vertices[0], vertices[1], vertices[3]);
-         //   .setMaterial(material);
+         //.setMaterial(material);
 
     /** Produce a picture of a sphere lighted by a directional light */
     @Test
     void sphereDirectional() {
         scene1.geometries.add(sphere);
-        //scene1.lights.add(new DirectionalLight(sphereLightColor, sphereLightDirection));
+        scene1.lights.add(new DirectionalLight(sphereLightColor, sphereLightDirection));
 
         camera1 //
                 .setResolution(500, 500) //
@@ -110,8 +110,8 @@ class LightsTests {
     @Test
     void spherePoint() {
         scene1.geometries.add(sphere);
-        //scene1.lights.add(new PointLight(sphereLightColor, sphereLightPosition) //
-               // .setKl(0.001).setKq(0.0002));
+        scene1.lights.add(new PointLight(sphereLightColor, sphereLightPosition) //
+               .setKl(0.001).setKq(0.0002));
 
         camera1 //
                 .setResolution(500, 500) //
@@ -124,8 +124,8 @@ class LightsTests {
     @Test
     void sphereSpot() {
         scene1.geometries.add(sphere);
-       // scene1.lights.add(new SpotLight(sphereLightColor, sphereLightPosition, sphereLightDirection) //
-         //       .setKl(0.001).setKq(0.0001));
+        scene1.lights.add(new SpotLight(sphereLightColor, sphereLightPosition, sphereLightDirection) //
+                .setKl(0.001).setKq(0.0001));
 
         camera1 //
                 .setResolution(500, 500) //
@@ -138,7 +138,7 @@ class LightsTests {
     @Test
     void trianglesDirectional() {
         scene2.geometries.add(triangle1, triangle2);
-       // scene2.lights.add(new DirectionalLight(trianglesLightColor, trianglesLightDirection));
+        scene2.lights.add(new DirectionalLight(trianglesLightColor, trianglesLightDirection));
 
         camera2.setResolution(500, 500) //
                 .build() //
@@ -150,8 +150,8 @@ class LightsTests {
     @Test
     void trianglesPoint() {
         scene2.geometries.add(triangle1, triangle2);
-      //  scene2.lights.add(new PointLight(trianglesLightColor, trianglesLightPosition) //
-       //         .setKl(0.001).setKq(0.0002));
+        scene2.lights.add(new PointLight(trianglesLightColor, trianglesLightPosition) //
+               .setKl(0.001).setKq(0.0002));
 
         camera2.setResolution(500, 500) //
                 .build() //
@@ -163,8 +163,8 @@ class LightsTests {
     @Test
     void trianglesSpot() {
         scene2.geometries.add(triangle1, triangle2);
-      //  scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
-          //      .setKl(0.001).setKq(0.0001));
+        scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
+             .setKl(0.001).setKq(0.0001));
 
         camera2.setResolution(500, 500) //
                 .build() //
@@ -176,9 +176,9 @@ class LightsTests {
     @Test
     void sphereSpotSharp() {
         scene1.geometries.add(sphere);
-     //   scene1.lights
-                //.add(new SpotLight(sphereLightColor, sphereLightPosition, new Vector(1, 1, -0.5)) //
-        //                .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
+          scene1.lights
+                .add(new SpotLight(sphereLightColor, sphereLightPosition, new Vector(1, 1, -0.5)) //
+                       .setKl(0.001).setKq(0.00004));
 
         camera1.setResolution(500, 500) //
                 .build() //
@@ -190,8 +190,8 @@ class LightsTests {
     @Test
     void trianglesSpotSharp() {
         scene2.geometries.add(triangle1, triangle2);
-        //scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
-             //   .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
+        scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
+                .setKl(0.001).setKq(0.00004));
 
         camera2.setResolution(500, 500) //
                 .build() //

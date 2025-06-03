@@ -6,6 +6,7 @@ import java.util.List;
 
 import lighting.AmbientLight;
 import geometries.Geometries;
+import lighting.LightSource;
 import primitives.Color;
 
 /**
@@ -14,10 +15,10 @@ import primitives.Color;
  */
 public class Scene
 {
+    public List<LightSource> lights = new LinkedList<>();
     public String name;
     public Color background;
     public AmbientLight ambientLight;
-    //public List<LightSource> lights = new LinkedList<>();
     public Geometries geometries = new Geometries();
 
     /**
@@ -26,8 +27,20 @@ public class Scene
      *
      * @param name the name of the scene
      */
+
+
     public Scene(String name) {
         this.name = name;
+    }
+    /**
+     * Sets the list of light sources in the scene.
+     * @param lights list of light sources
+     * @return the scene itself for method chaining
+     */
+    public Scene setLights(List<LightSource> lights)
+    {
+        this.lights = lights;
+        return this;
     }
 
     /**

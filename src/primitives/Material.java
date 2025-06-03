@@ -15,6 +15,13 @@ public class Material
      * Initialized to (1,1,1) by default.
      */
     public Double3 kA = Double3.ONE;
+    public Double3 kT = Double3.ZERO//transparency coefficient, default is (0,0,0)
+            , kR = Double3.ZERO; // Reflection coefficient, default is (0,0,0)
+
+    public Double3 kS = Double3.ZERO;
+    // Specular reflection coefficient, default is (0,0,0)
+    public Double3 kD = Double3.ZERO; // Diffuse reflection coefficient, default is (0,0,0)
+    public int shininess = 0;
 
     /**
      * Default constructor.
@@ -27,7 +34,6 @@ public class Material
 
     /**
      * Sets the diffuse reflection coefficient using a Double3 value.
-     *
      * @param kA the diffuse reflection coefficient as Double3
      * @return this Material object for method chaining
      */
@@ -47,6 +53,12 @@ public class Material
     public Material setKd(double kA)
     {
         this.kA = new Double3(kA);
+        return this;
+    }
+
+
+    public Material setShininess(int shininess) {
+        this.shininess = shininess;
         return this;
     }
 }
