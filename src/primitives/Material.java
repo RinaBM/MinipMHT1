@@ -10,51 +10,73 @@ package primitives;
 public class Material
 {
 
-    /**
-     * Diffuse reflection coefficient for each RGB component.
-     * Initialized to (1,1,1) by default.
-     */
-    public Double3 kA = Double3.ONE;
-    public Double3 kT = Double3.ZERO//transparency coefficient, default is (0,0,0)
-            , kR = Double3.ZERO; // Reflection coefficient, default is (0,0,0)
+    public Double3 kD = Double3.ZERO; // Diffuse reflection coefficient
+    public Double3 kS = Double3.ZERO; // Specular reflection coefficient
+    public Double3 kT = Double3.ZERO; // Transparency coefficient
+    public Double3 kR = Double3.ZERO; // Reflection coefficient
+    public Double3 kA = Double3.ZERO; // Ambient reflection coefficient
+    public int shininess = 0;         // Shininess factor
 
-    public Double3 kS = Double3.ZERO;
-    // Specular reflection coefficient, default is (0,0,0)
-    public Double3 kD = Double3.ZERO; // Diffuse reflection coefficient, default is (0,0,0)
-    public int shininess = 0;
-
-    /**
-     * Default constructor.
-     * Uses compiler's implicit default constructor.
-     */
-    public Material()
-    {
-        // Empty constructor for javadoc clarity
+    /** Sets diffuse reflection coefficient */
+    public Material setKD(Double3 kD) {
+        this.kD = kD;
+        return this;
     }
 
-    /**
-     * Sets the diffuse reflection coefficient using a Double3 value.
-     * @param kA the diffuse reflection coefficient as Double3
-     * @return this Material object for method chaining
-     */
-    public Material setKd(Double3 kA)
-    {
+    /** Sets diffuse reflection coefficient from double */
+    public Material setKD(double kD) {
+        this.kD = new Double3(kD);
+        return this;
+    }
+
+    /** Sets specular reflection coefficient */
+    public Material setKS(Double3 kS) {
+        this.kS = kS;
+        return this;
+    }
+
+    /** Sets specular reflection coefficient from double */
+    public Material setKS(double kS) {
+        this.kS = new Double3(kS);
+        return this;
+    }
+
+    /** Sets transparency coefficient */
+    public Material setKt(Double3 kT) {
+        this.kT = kT;
+        return this;
+    }
+
+    /** Sets transparency coefficient from double */
+    public Material setKt(double kT) {
+        this.kT = new Double3(kT);
+        return this;
+    }
+
+    /** Sets reflection coefficient */
+    public Material setKr(Double3 kR) {
+        this.kR = kR;
+        return this;
+    }
+
+    /** Sets reflection coefficient from double */
+    public Material setKr(double kR) {
+        this.kR = new Double3(kR);
+        return this;
+    }
+
+    /** Sets ambient reflection coefficient */
+    public Material setKa(Double3 kA) {
         this.kA = kA;
         return this;
     }
 
-    /**
-     * Sets the diffuse reflection coefficient using a single double value.
-     * The value will be applied to all RGB components equally.
-     *
-     * @param kA the diffuse reflection coefficient as double
-     * @return this Material object for method chaining
-     */
-    public Material setKd(double kA)
-    {
+    /** Sets ambient reflection coefficient from double */
+    public Material setKa(double kA) {
         this.kA = new Double3(kA);
         return this;
     }
+
 
 
     public Material setShininess(int shininess) {

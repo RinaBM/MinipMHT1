@@ -4,6 +4,7 @@ import primitives.Color;
 import primitives.Point;
 import primitives.Vector;
 
+
 /**
  * DirectionalLight represents a constant light source that shines in a specific direction,
  * like sunlight, with no attenuation.
@@ -47,5 +48,15 @@ public class DirectionalLight extends Light implements LightSource {
     public Vector getL(Point p)
     {
         return direction;
+    }
+
+    /**
+     * get distance from the light source to a point
+     * @param point the point to which the distance is calculated
+     * @return the distance from the light source to the point
+     */
+    @Override
+    public double getDistance(Point point) {
+        return Double.POSITIVE_INFINITY;
     }
 }

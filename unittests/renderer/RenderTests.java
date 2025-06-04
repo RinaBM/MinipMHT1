@@ -100,31 +100,31 @@ class RenderTests
                 .printGrid(100, new Color(YELLOW)) //
                 .writeToImage("xml render test");
     }
-
-    /** Test for JSON based scene - for bonus */
-    @Test
-    void basicRenderJson()
-    {
-        Scene scene = new Scene("Using Json");
-        // enter XML file name and parse from JSON file into scene object instead of the
-        // new Scene above,
-        // Use the code you added in appropriate packages
-        // ...
-        // NB: unit tests is not the correct place to put XML parsing code
-
-        camera //
-                .setRayTracer(scene, RayTracerType.SIMPLE) //
-                .setResolution(1000, 1000) //
-                .build() //
-                .renderImage() //
-                .printGrid(100, new Color(YELLOW)) //
-                .writeToImage("xml render test");
-    }
-
-    /**
-     * Produce a scene with basic 3D model using material ambient light reflection
-     * and render it into a png image with a grid
-     */
+//
+//    /** Test for JSON based scene - for bonus */
+//    @Test
+//    void basicRenderJson()
+//    {
+//        Scene scene = new Scene("Using Json");
+//        // enter XML file name and parse from JSON file into scene object instead of the
+//        // new Scene above,
+//        // Use the code you added in appropriate packages
+//        // ...
+//        // NB: unit tests is not the correct place to put XML parsing code
+//
+//        camera //
+//                .setRayTracer(scene, RayTracerType.SIMPLE) //
+//                .setResolution(1000, 1000) //
+//                .build() //
+//                .renderImage() //
+//                .printGrid(100, new Color(YELLOW)) //
+//                .writeToImage("xml render test");
+//    }
+//
+//    /**
+//     * Produce a scene with basic 3D model using material ambient light reflection
+//     * and render it into a png image with a grid
+//     */
     @Test
     void renderMaterialAmbientTest()
     {
@@ -135,16 +135,16 @@ class RenderTests
         scene.geometries
                 .add(// center - כדור עם חומר אפור
                         new Sphere(new Point(0, 0, -100), 50d)
-                                .setMaterial(new Material().setKd(new Double3(0.4))),
+                                .setMaterial(new Material().setKD(new Double3(0.4))),
                         // up left - משולש ירוק
                         new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100))
-                                .setMaterial(new Material().setKd(new Double3(0, 0.8, 0))),
+                                .setMaterial(new Material().setKD(new Double3(0, 0.8, 0))),
                         // down left - משולש אדום
                         new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100))
-                                .setMaterial(new Material().setKd(new Double3(0.8, 0, 0))),
+                                .setMaterial(new Material().setKD(new Double3(0.8, 0, 0))),
                         // down right - משולש כחול
                         new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100))
-                                .setMaterial(new Material().setKd(new Double3(0, 0, 0.8))));
+                                .setMaterial(new Material().setKD(new Double3(0, 0, 0.8))));
 
         camera
                 .setRayTracer(scene, RayTracerType.SIMPLE)

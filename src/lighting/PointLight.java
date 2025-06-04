@@ -10,10 +10,10 @@ import primitives.Vector;
  */
 public class PointLight extends Light implements LightSource {
 
-    private final Point position;
-    private double kC = 1.0;
-    private double kL = 0.0;
-    private double kQ = 0.0;
+    protected final Point position;
+    protected double kC = 1.0;
+    protected double kL = 0.0;
+    protected double kQ = 0.0;
 
     /**
      * Constructor for PointLight.
