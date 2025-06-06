@@ -33,6 +33,7 @@ public class SpotLight extends PointLight {
         Vector l = getL(p);
         double projection = alignZero(direction.dotProduct(l));
 
+
         if (projection <= 0) return Color.BLACK;
 
         // Narrow beam logic

@@ -18,12 +18,11 @@ public class SimpleRayTracer extends RayTracerBase
     }
 
     /** Prepares intersection data with view direction and returns true if lighting is relevant. */
-    private boolean preprocessIntersection(Intersection intersection, Vector v)
-    {
+    private boolean preprocessIntersection(Intersection intersection, Vector v) {
         intersection.v = v;
-        intersection.normal = intersection.geometry.getNormal(intersection.point); // ← חשוב!
+        intersection.normal = intersection.geometry.getNormal(intersection.point);
         intersection.vNormal = alignZero(intersection.v.dotProduct(intersection.normal));
-        return intersection.vNormal != 0;
+        return !Util.isZero(intersection.vNormal);
     }
 
 
@@ -40,6 +39,7 @@ public class SimpleRayTracer extends RayTracerBase
         return intersection.lNormal * intersection.vNormal > 0;
     }
 
+
     /**
      * Calculates the specular (mirror-like) reflection component of the light at the intersection point,
      * based on the Phong reflection model using the view direction and light direction.
@@ -47,7 +47,7 @@ public class SimpleRayTracer extends RayTracerBase
      * @return the specular intensity as a Double3 value
      */
     private Double3 calcSpecular(Intersection intersection) {
-        Vector r = intersection.normal.scale(intersection.lNormal).subtract(intersection.l);
+        Vector r = intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal));
         double minusVR = alignZero(intersection.v.scale(-1).dotProduct(r));
         if (minusVR <= 0) return Double3.ZERO;
 
@@ -74,18 +74,6 @@ public class SimpleRayTracer extends RayTracerBase
      * @return The color at the intersection point based on local effects.
      */
 
-    private Color calcColorLocalEffects(Intersection intersection) {
-        Color color = intersection.geometry.getEmission();
-        for (LightSource lightSource : scene.lights) {
-            // Set the light source for the intersection point
-            if (setLightSource(intersection, lightSource)) {
-                // Calculate the diffuse and specular components of the color
-                Color iL = lightSource.getIntensity(intersection.point);
-                color = color.add(iL.scale(calcDiffuse(intersection))).add(iL.scale(calcSpecular(intersection)));
-            }
-        }
-        return color;
-    }
 
     /**
      * Calculates the diffuse component of the color at the intersection point.
@@ -95,13 +83,9 @@ public class SimpleRayTracer extends RayTracerBase
      * @return The diffuse component of the color at the intersection point.
      */
     private Double3 calcDiffuse(Intersection intersection) {
-        if (intersection == null || intersection.material == null)
-            throw new IllegalArgumentException("intersection or material is null");
-        if (intersection.lNormal > 0) {
-            return intersection.material.kD.scale(intersection.lNormal);
-        }
-        return intersection.material.kD.scale(intersection.lNormal * (-1));
+        return intersection.material.kD.scale(Math.abs(intersection.lNormal));
     }
+
 
     @Override
     public Color traceRay(Ray ray)
@@ -110,7 +94,7 @@ public class SimpleRayTracer extends RayTracerBase
         Intersection closest = ray.findClosestIntersection(intersections);
 
         if (closest == null) {
-            return Color.BLACK; // תמיד החזר שחור אם אין intersection
+            return scene.background != null ? scene.background : Color.BLACK;
         } else {
             return calcColor(closest, ray);
         }
@@ -130,22 +114,20 @@ public class SimpleRayTracer extends RayTracerBase
         // Ambient light
         if (scene.ambientLight != null)
         {
-            color = color.add(
-                    scene.ambientLight.getIntensity().scale(intersection.material.kA)
-            );
+            color = color.add(scene.ambientLight.getIntensity().scale(intersection.material.kA));
         }
         Vector v = ray.getDir();
         if (!preprocessIntersection(intersection, v))
         {
             return Color.BLACK;
         }
-        if (scene.lights != null)
-        {
-            for (LightSource light : scene.lights)
-            {
-                if (setLightSource(intersection, light))
-                {
-                    color = color.add(calcColorLocalEffects(intersection));
+
+        if (scene.lights != null) {
+            for (LightSource light : scene.lights) {
+                if (setLightSource(intersection, light)) {
+                    Color iL = light.getIntensity(intersection.point);
+                    color = color.add(iL.scale(calcDiffuse(intersection)))
+                            .add(iL.scale(calcSpecular(intersection)));
                 }
             }
         }
