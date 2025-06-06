@@ -84,30 +84,7 @@ public class Ray
      * @param points the list of points to check
      * @return the closest point to the ray's origin, or null if the list is null or empty
      */
-//    public Point findClosestPoint(List<Point> points)
-//    {
-//        if (points == null || points.isEmpty()) return null;
-//        Point closest = points.get(0);
-//        double minDist = closest.distance(this.head);
-//        for (Point p : points)
-//        {
-//            double dist = p.distance(this.head);
-//            if (dist < minDist)
-//            {
-//                minDist = dist;
-//                closest = p;
-//            }
-//        }
-//        return closest;
-//    }
 
-
-    /// //מה שנתנו בהוראות אבל קדחת:)
-//    public Point findClosestPoint(List<Point> points)
-//    {
-//        return points == null ? null
-//                : findClosestIntersection(points.stream().map(p -> new Intersection(null, p)).toList()).point;
-//    }
 
     public Point findClosestPoint(List<Point> points) {
         if (points == null || points.isEmpty()) return null;

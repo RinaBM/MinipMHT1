@@ -69,9 +69,9 @@ public abstract class Intersectable {
 
   protected abstract List<Intersection> calculateIntersectionsHelper(Ray ray);
 
-  /**
-   * מתודת עזר אחידה ליצירת רשימת נקודות חיתוך מסוג Intersection
-   * מתוך מערך ערכים של t, עבור קרן וגוף נתונים
+  /***
+   *  A uniform reference method for creating a list of intersection points of type Intersection
+   * from an array of t values, for a ray and a data body
    */
   protected static List<Intersection> intersectionsFromTs(Geometry geometry, Ray ray, double... ts) {
     return Arrays.stream(ts)

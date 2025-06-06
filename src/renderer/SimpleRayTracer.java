@@ -64,16 +64,6 @@ public class SimpleRayTracer extends RayTracerBase
         return intersection.material.kD.scale(Math.abs(intersection.lNormal));
     }
 
-    /**
-     * Calculates the color at the intersection point based on local effects.
-     * This method iterates through all the light sources in the scene
-     * and calculates the diffuse and specular components of the color
-     * at the intersection point.
-     *
-     * @param intersection - the intersection object containing the geometry and point of intersection
-     * @return The color at the intersection point based on local effects.
-     */
-
 
     /**
      * Calculates the diffuse component of the color at the intersection point.

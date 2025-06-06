@@ -177,11 +177,6 @@ public class Camera implements Cloneable
      */
     public Camera renderImage()
     {
-//        if (rayTracer == null)
-//        {
-//            throw new IllegalStateException("RayTracer must be set before rendering");
-//        }
-
         // Loop through each pixel in the image
         for (int i = 0; i < nY; i++)
         {
