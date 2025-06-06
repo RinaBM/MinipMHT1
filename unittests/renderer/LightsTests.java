@@ -1,5 +1,4 @@
 package renderer;
-
 import static java.awt.Color.BLUE;
 
 import org.junit.jupiter.api.Test;
@@ -8,28 +7,32 @@ import geometries.*;
 import lighting.*;
 import primitives.*;
 import scene.Scene;
+
 /**
  * Test rendering a basic image
  * @author Dan Zilberstein
  */
-class LightsTests {
-    /** Default constructor  */
-    LightsTests() { }
 
-    /** First scene for some of tests */
+class LightsTests
+{
+    /** Default constructor to satisfy JavaDoc generator */
+    LightsTests()
+    { /* to satisfy JavaDoc generator */ }
+
+    /** First scene for some tests */
     private final Scene          scene1                  = new Scene("Test scene");
-    /** Second scene for some of tests */
+    /** Second scene for some tests */
     private final Scene          scene2                  = new Scene("Test scene")
             .setAmbientLight(new AmbientLight(new Color(38, 38, 38)));
 
-    /** First camera builder for some of tests */
+    /** First camera builder for some tests */
     private final Camera.Builder camera1                 = Camera.getBuilder()                                          //
             .setRayTracer(scene1, RayTracerType.SIMPLE)                                                                      //
             .setLocation(new Point(0, 0, 1000))                                                                              //
             .setDirection(Point.ZERO, Vector.AXIS_Y)                                                                         //
             .setVpSize(150, 150).setVpDistance(1000);
 
-    /** Second camera builder for some of tests */
+    /** Second camera builder for some tests */
     private final Camera.Builder camera2                 = Camera.getBuilder()                                          //
             .setRayTracer(scene2, RayTracerType.SIMPLE)                                                                      //
             .setLocation(new Point(0, 0, 1000))                                                                              //
@@ -49,7 +52,7 @@ class LightsTests {
     private static final Double3 KS3                     = new Double3(0.2, 0.4, 0.3);
 
     /** Material for some of the geometries in the tests */
-    //private final Material       material                = new Material().setKD(KD3).setKS(KS3).setShininess(SHININESS);
+    private final Material       material                = new Material().setKD(KD3).setKS(KS3).setShininess(SHININESS);
     /** Light color for tests with triangles */
     private final Color          trianglesLightColor     = new Color(800, 500, 250);
     /** Light color for tests with sphere */
@@ -83,24 +86,21 @@ class LightsTests {
     /** Light direction (directional and spot) in tests with triangles */
     private final Vector         trianglesLightDirection = new Vector(-2, -2, -2);
 
-    private final Material material = new Material()
-            .setKD(KD)
-            .setKS(KS)
-            .setShininess(SHININESS);
-
+    /** The sphere in appropriate tests */
     /** The sphere in appropriate tests */
     private final Geometry sphere = new Sphere(sphereCenter, SPHERE_RADIUS)
             .setEmission(sphereColor).setMaterial(new Material().setKD(KD).setKS(KS).setShininess(SHININESS));
     /** The first triangle in appropriate tests */
-    private final Geometry triangle1     = new Triangle(vertices[0], vertices[1], vertices[2])
+    private final Geometry       triangle1               = new Triangle(vertices[0], vertices[1], vertices[2])
             .setMaterial(material);
     /** The first triangle in appropriate tests */
-    private final Geometry       triangle2  = new Triangle(vertices[0], vertices[1], vertices[3])
+    private final Geometry       triangle2               = new Triangle(vertices[0], vertices[1], vertices[3])
             .setMaterial(material);
 
     /** Produce a picture of a sphere lighted by a directional light */
     @Test
-    void sphereDirectional() {
+    void sphereDirectional()
+    {
         scene1.geometries.add(sphere);
         scene1.lights.add(new DirectionalLight(sphereLightColor, sphereLightDirection));
 
@@ -113,7 +113,8 @@ class LightsTests {
 
     /** Produce a picture of a sphere lighted by a point light */
     @Test
-    void spherePoint() {
+    void spherePoint()
+    {
         scene1.geometries.add(sphere);
         scene1.lights.add(new PointLight(sphereLightColor, sphereLightPosition) //
                 .setKl(0.001).setKq(0.0002));
@@ -127,10 +128,11 @@ class LightsTests {
 
     /** Produce a picture of a sphere lighted by a spotlight */
     @Test
-    void sphereSpot() {
+    void sphereSpot()
+    {
         scene1.geometries.add(sphere);
         scene1.lights.add(new SpotLight(sphereLightColor, sphereLightPosition, sphereLightDirection) //
-                .setKl(0.001).setKq(0.0001));
+                .setKl(0.000).setKq(0.0000));
 
         camera1 //
                 .setResolution(500, 500) //
@@ -141,7 +143,8 @@ class LightsTests {
 
     /** Produce a picture of two triangles lighted by a directional light */
     @Test
-    void trianglesDirectional() {
+    void trianglesDirectional()
+    {
         scene2.geometries.add(triangle1, triangle2);
         scene2.lights.add(new DirectionalLight(trianglesLightColor, trianglesLightDirection));
 
@@ -153,7 +156,8 @@ class LightsTests {
 
     /** Produce a picture of two triangles lighted by a point light */
     @Test
-    void trianglesPoint() {
+    void trianglesPoint()
+    {
         scene2.geometries.add(triangle1, triangle2);
         scene2.lights.add(new PointLight(trianglesLightColor, trianglesLightPosition) //
                 .setKl(0.001).setKq(0.0002));
@@ -166,7 +170,8 @@ class LightsTests {
 
     /** Produce a picture of two triangles lighted by a spotlight */
     @Test
-    void trianglesSpot() {
+    void trianglesSpot()
+    {
         scene2.geometries.add(triangle1, triangle2);
         scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
                 .setKl(0.001).setKq(0.0001));
@@ -179,11 +184,12 @@ class LightsTests {
 
     /** Produce a picture of a sphere lighted by a narrow spotlight */
     @Test
-    void sphereSpotSharp() {
+    void sphereSpotSharp()
+    {
         scene1.geometries.add(sphere);
         scene1.lights
                 .add(new SpotLight(sphereLightColor, sphereLightPosition, new Vector(1, 1, -0.5)) //
-                        .setKl(0.001).setKq(0.00004));//.setNarrowBeam(10));
+                        .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
 
         camera1.setResolution(500, 500) //
                 .build() //
@@ -193,10 +199,11 @@ class LightsTests {
 
     /** Produce a picture of two triangles lighted by a narrow spotlight */
     @Test
-    void trianglesSpotSharp() {
+    void trianglesSpotSharp()
+    {
         scene2.geometries.add(triangle1, triangle2);
         scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
-                .setKl(0.001).setKq(0.00004));//.setNarrowBeam(10));
+                .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
 
         camera2.setResolution(500, 500) //
                 .build() //
@@ -204,4 +211,73 @@ class LightsTests {
                 .writeToImage("lightTrianglesSpotSharp");
     }
 
+    /**
+     * Produce a picture of a sphere lighted by a point light, a spotlight and a directional light
+     */
+    @Test
+    void spherePointSpotDirection()
+    {
+        // sphere1
+        scene1.geometries.add(sphere);
+
+        // lights
+        // point light
+        scene1.lights.add(
+                new PointLight(new Color(800, 200, 200), new Point(-100, 0, 50))
+                        .setKc(1).setKl(0.001).setKq(0.0002)
+        );
+
+        // spotLight
+        scene1.lights.add(
+                new SpotLight(new Color(200, 800, 200), new Point(0, -150, 50), new Vector(0, 1, -0.3))
+                        .setKc(1).setKl(0.0005).setKq(0.00005)
+        );
+
+        // directional light
+        scene1.lights.add(
+                new DirectionalLight(new Color(200, 200, 800), new Vector(1, -1, -1))
+        );
+
+        // render image
+        camera1
+                .setResolution(500, 500)
+                .build()
+                .renderImage()
+                .writeToImage("lightSpherePointSpotDirection");
+    }
+
+    /**
+     * Produce a picture of two triangles lighted by a point light, a spotlight and a directional light
+     */
+    @Test
+    void trianglesPointSpotDirection()
+    {
+        // triangles
+        scene2.geometries.add(triangle1, triangle2);
+
+        // lights
+        // point light
+        scene2.lights.add(
+                new PointLight(new Color(1500, 300, 300), new Point(90, -90, 30))
+                        .setKc(1).setKl(0.0005).setKq(0.0001)
+        );
+
+        // spotLight
+        scene2.lights.add(
+                new SpotLight(new Color(300, 1500, 300), new Point(-120, 160, 100), new Vector(1, -1, -2))
+                        .setKc(1).setKl(0.0003).setKq(0.00005)
+                        .setNarrowBeam(10)
+        );
+
+        // directional light
+        scene2.lights.add(
+                new DirectionalLight(new Color(100, 100, 500), new Vector(1, 1, -1))
+        );
+
+        // render image
+        camera2.setResolution(500, 500)
+                .build()
+                .renderImage()
+                .writeToImage("lightTrianglesPointSpotDirection");
+    }
 }
