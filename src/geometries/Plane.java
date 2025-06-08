@@ -78,7 +78,7 @@ public class Plane extends Geometry
      * @return a list with one {@link Intersection} if intersection exists, or {@code null} otherwise.
      */
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
     {
         if (q0.equals(ray.getP0())) return null;
 
@@ -90,7 +90,8 @@ public class Plane extends Geometry
 
         Vector u = q0.subtract(p0);
         double t = alignZero(normal.dotProduct(u) / nv);
-        if (t <= 0) return null;
+        //if (t <= 0) return null;
+        if (t <= 0 || alignZero(t - maxDistance) > 0) return null;
 
         Point intersectionPoint = ray.getPoint(t);
         return List.of(new Intersection(this, intersectionPoint));

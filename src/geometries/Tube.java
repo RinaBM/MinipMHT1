@@ -47,8 +47,9 @@ public class Tube extends RadialGeometry
         return point.subtract(o).normalize();
     }
 
-    @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {return null;}
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance) {
+        return null;
+    }
 
 
 }

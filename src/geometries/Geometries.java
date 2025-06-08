@@ -44,13 +44,13 @@ public class Geometries extends Intersectable
      * @return null
      */
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
     {
         List<Intersection> result = null;
 
         for (Intersectable item : geometries)
         {
-            List<Intersection> intersections = item.calculateIntersections(ray);
+            List<Intersection> intersections = item.calculateIntersections(ray, maxDistance);
             if (intersections != null)
             {
                 if (result == null)

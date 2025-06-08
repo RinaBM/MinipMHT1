@@ -6,8 +6,11 @@ import primitives.Material;
 import primitives.Point;
 import primitives.Ray;
 import java.util.*;
+import static primitives.Util.alignZero;
 
-public abstract class Intersectable {
+
+public abstract class Intersectable
+{
 
   public static class Intersection
   {
@@ -63,20 +66,43 @@ public abstract class Intersectable {
     return list == null ? null : list.stream().map(i -> i.point).toList();
   }
 
+  /**
+   * Calculates intersections of a ray with this geometry without distance limit.
+   * @param ray the ray to check for intersections
+   * @return list of intersection objects or null if no intersections
+   */
   public final List<Intersection> calculateIntersections(Ray ray) {
-    return calculateIntersectionsHelper(ray);
+    return calculateIntersections(ray, Double.POSITIVE_INFINITY);
   }
 
-  protected abstract List<Intersection> calculateIntersectionsHelper(Ray ray);
-
-  /***
-   *  A uniform reference method for creating a list of intersection points of type Intersection
-   * from an array of t values, for a ray and a data body
+  /**
+   * Calculates intersections of a ray with this geometry up to a maximum distance.
+   * @param ray the ray to check for intersections
+   * @param maxDistance maximum distance from ray origin to consider intersections
+   * @return list of intersection objects or null if no intersections within distance
    */
-  protected static List<Intersection> intersectionsFromTs(Geometry geometry, Ray ray, double... ts) {
+  public final List<Intersection> calculateIntersections(Ray ray, double maxDistance) {
+    return calculateIntersectionsHelper(ray, maxDistance);
+  }
+
+  /**
+   * Abstract method for calculating intersections with maximum distance constraint.
+   * Subclasses must implement this to provide geometry-specific intersection logic.
+   * @param ray the ray to check for intersections
+   * @param maxDistance maximum distance from ray origin to consider intersections
+   * @return list of intersection objects or null if no intersections within distance
+   */
+  protected abstract List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance);
+
+  /**
+   * Creates intersections from t values with distance filtering.
+   */
+  protected static List<Intersection> intersectionsFromTs(Geometry geometry, Ray ray, double maxDistance, double... ts) {
     return Arrays.stream(ts)
-            .filter(t -> t > 0)
+            .filter(t -> t > 0 && alignZero(t - maxDistance) <= 0)
             .mapToObj(t -> new Intersection(geometry, ray.getPoint(t), geometry.getMaterial()))
             .toList();
   }
+
+
 }

@@ -93,12 +93,12 @@ public class Polygon extends Geometry
      *         inside the polygon, or {@code null} otherwise.
      */
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
     {
-        List<Point> planeIntersections = plane.findIntersections(ray);
+        List<Intersection> planeIntersections = plane.calculateIntersections(ray, maxDistance);
         if (planeIntersections == null) return null;
 
-        Point p = planeIntersections.get(0); // כי במצולע תמיד תהיה מקסימום אחת
+        Point p = planeIntersections.get(0).point;
         Point p0 = ray.getP0();
         Vector v = ray.getDir();
 
@@ -122,5 +122,4 @@ public class Polygon extends Geometry
 
         return List.of(new Intersection(this, p));
     }
-
 }

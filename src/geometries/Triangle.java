@@ -35,9 +35,9 @@ public class Triangle extends Polygon
      *         or {@code null} if there is no intersection or it lies outside the triangle bounds.
      */
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
     {
-        List<Point> intersections = plane.findIntersections(ray);
+        List<Intersection> intersections = plane.calculateIntersections(ray, maxDistance);
         if (intersections == null) return null;
 
         Point p0 = ray.getP0();
@@ -55,9 +55,10 @@ public class Triangle extends Polygon
         double s2 = alignZero(v.dotProduct(n2));
         double s3 = alignZero(v.dotProduct(n3));
 
+
         if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0))
         {
-            return List.of(new Intersection(this, intersections.get(0)));
+            return List.of(new Intersection(this, intersections.get(0).point));
         }
 
         return null;

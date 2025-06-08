@@ -13,7 +13,7 @@ package primitives;
 public class Material {
 
     /** The ambient coefficient of the material. */
-    public Double3 kA= Double3.ZERO;
+    public Double3 kA= Double3.ONE;
     /** The diffuse coefficient of the material. */
     public Double3 kD= Double3.ZERO;
     /** The specular coefficient of the material. */

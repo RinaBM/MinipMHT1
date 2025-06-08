@@ -38,20 +38,20 @@ public class Sphere extends RadialGeometry
     }
 
     /**
-     * Calculates all intersection points between a given ray and the sphere.
+     * Calculates all intersection points between a given ray and the sphere within maxDistance.
      * This method is part of the NVI (Non-Virtual Interface) design pattern,
-     * and is called internally by {@link Intersectable#calculateIntersections(Ray)}.
+     * and is called internally by {@link Intersectable#calculateIntersections(Ray, double)}.
      *
      * The method solves the geometric equation of a sphere-ray intersection:
-     * (P0 + tV - O)^2 = r^2, and returns all intersection points where t > 0.
+     * (P0 + tV - O)^2 = r^2, and returns all intersection points where 0 < t <= maxDistance.
      *
      * @param ray the ray to check intersection with the sphere
+     * @param maxDistance maximum distance from ray origin to consider intersections
      * @return a list of {@link Intersection} objects representing the intersection
-     *         points with the sphere, or {@code null} if there are no intersections.
+     *         points with the sphere within maxDistance, or {@code null} if there are no intersections.
      */
-
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray)
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
     {
         Point p0 = ray.getP0();
         Vector v = ray.getDir();
@@ -64,7 +64,10 @@ public class Sphere extends RadialGeometry
         } catch (IllegalArgumentException e)
         {
             // הקרן מתחילה בדיוק ממרכז הכדור
-            return List.of(new Intersection(this, ray.getPoint(radius)));
+            if (radius <= maxDistance)
+                return List.of(new Intersection(this, ray.getPoint(radius)));
+            else
+                return null;
         }
 
         double tm = alignZero(v.dotProduct(u));
@@ -77,18 +80,14 @@ public class Sphere extends RadialGeometry
         double t1 = alignZero(tm - th);
         double t2 = alignZero(tm + th);
 
-        List<Intersection> result = null;
-
-        // שימוש במתודת העזר הקיימת
+        // שימוש במתודת העזר המעודכנת עם maxDistance
         if (t1 > 0 && t2 > 0)
-            return intersectionsFromTs(this, ray, t1, t2);
+            return intersectionsFromTs(this, ray, maxDistance, t1, t2);
         else if (t1 > 0)
-            return intersectionsFromTs(this, ray, t1);
+            return intersectionsFromTs(this, ray, maxDistance, t1);
         else if (t2 > 0)
-            return intersectionsFromTs(this, ray, t2);
+            return intersectionsFromTs(this, ray, maxDistance, t2);
 
         return null;
-
     }
-
 }

@@ -10,41 +10,88 @@ import static primitives.Util.alignZero;
 public class SimpleRayTracer extends RayTracerBase
 {
     private static final double MIN_CALC_COLOR_K = 0.001;
-
+    private static final double DELTA = 0.1;
 
     public SimpleRayTracer(Scene scene)
     {
         super(scene);
     }
 
-    /** Prepares intersection data with view direction and returns true if lighting is relevant. */
-    private boolean preprocessIntersection(Intersection intersection, Vector v) {
-        intersection.v = v;
+    @Override
+    public Color traceRay(Ray ray)
+    {
+        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        if (intersections == null || intersections.isEmpty()) {
+            return scene.background != null ? scene.background : Color.BLACK;
+        }
+
+        Intersection closest = ray.findClosestIntersection(intersections);
+        return calcColor(closest, ray);
+    }
+
+    /**
+     * Calculates the color at a given point in the scene.
+     */
+    private Color calcColor(Intersection intersection, Ray ray) {
+        if (!preprocessIntersection(intersection, ray.getDir())) {
+            return Color.BLACK;
+        }
+
+        Color color = intersection.geometry.getEmission();
+
+        // Ambient light
+        if (scene.ambientLight != null) {
+            color = color.add(scene.ambientLight.getIntensity().scale(intersection.material.kA));
+        }
+
+        // Add local effects (diffuse + specular from light sources)
+        color = color.add(calcColorLocalEffects(intersection));
+
+        return color;
+    }
+
+    /**
+     * Preprocesses the intersection data for further calculations.
+     */
+    private boolean preprocessIntersection(Intersection intersection, Vector vector) {
+        intersection.v = vector;
         intersection.normal = intersection.geometry.getNormal(intersection.point);
         intersection.vNormal = alignZero(intersection.v.dotProduct(intersection.normal));
         return !Util.isZero(intersection.vNormal);
     }
 
-
     /**
      * Sets the light source data on the intersection and returns whether lighting is relevant.
-     * @param intersection the intersection object
-     * @param light        the light source affecting this point
-     * @return true if lighting should be applied, false if ignored due to invalid angle
      */
-    private boolean setLightSource(Intersection intersection, LightSource light) {
-        intersection.light = light;
-        intersection.l = light.getL(intersection.point);
+    private boolean setLightSource(Intersection intersection, LightSource lightSource) {
+        intersection.light = lightSource;
+        intersection.l = lightSource.getL(intersection.point);
         intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
-        return intersection.lNormal * intersection.vNormal > 0;
+        return alignZero(intersection.lNormal * intersection.vNormal) > 0;
     }
 
+    /**
+     * Calculates the color at the intersection point based on local effects.
+     * This method iterates through all the light sources in the scene
+     * and calculates the diffuse and specular components.
+     */
+    private Color calcColorLocalEffects(Intersection intersection) {
+        Color color = Color.BLACK;
+
+        if (scene.lights != null) {
+            for (LightSource lightSource : scene.lights) {
+                if (setLightSource(intersection, lightSource) && unshaded(intersection)) {
+                    Color iL = lightSource.getIntensity(intersection.point);
+                    color = color.add(iL.scale(calcDiffusive(intersection)))
+                            .add(iL.scale(calcSpecular(intersection)));
+                }
+            }
+        }
+        return color;
+    }
 
     /**
-     * Calculates the specular (mirror-like) reflection component of the light at the intersection point,
-     * based on the Phong reflection model using the view direction and light direction.
-     * @param intersection the intersection data containing normal, light direction, and material
-     * @return the specular intensity as a Double3 value
+     * Calculates the specular (mirror-like) reflection component.
      */
     private Double3 calcSpecular(Intersection intersection) {
         Vector r = intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal));
@@ -55,82 +102,33 @@ public class SimpleRayTracer extends RayTracerBase
     }
 
     /**
-     * Calculates the diffusive (matte) reflection component of the light at the intersection point,
-     * proportional to the cosine of the angle between the light direction and the surface normal.
-     * @param intersection the intersection data containing normal, light direction, and material
-     * @return the diffusive intensity as a Double3 value
+     * Calculates the diffusive (matte) reflection component.
      */
     private Double3 calcDiffusive(Intersection intersection) {
         return intersection.material.kD.scale(Math.abs(intersection.lNormal));
     }
 
-
     /**
-     * Calculates the diffuse component of the color at the intersection point.
-     * This method scales the diffuse coefficient of the material by the dot product of the light direction and the normal vector.
-     *
-     * @param intersection - the intersection object containing the geometry and point of intersection
-     * @return The diffuse component of the color at the intersection point.
+     * Checks if a point is unshaded (not blocked) from a light source.
      */
-    private Double3 calcDiffuse(Intersection intersection) {
-        return intersection.material.kD.scale(Math.abs(intersection.lNormal));
-    }
+    private boolean unshaded(Intersection intersection) {
+        Vector pointToLight = intersection.l.scale(-1);
+        Vector delta = intersection.normal.scale(intersection.lNormal < 0 ? DELTA : -DELTA);
+        Ray shadowRay = new Ray(intersection.point.add(delta), pointToLight);
 
-
-    @Override
-    public Color traceRay(Ray ray)
-    {
-        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
-        Intersection closest = ray.findClosestIntersection(intersections);
-
-        if (closest == null) {
-            return scene.background != null ? scene.background : Color.BLACK;
-        } else {
-            return calcColor(closest, ray);
-        }
-    }
-
-    /**
-     * Calculates the full color at the intersection point, combining emission,
-     * ambient light, and local lighting effects (diffuse + specular).
-     *
-     * @param intersection the intersection to shade
-     * @return the computed color at the point
-     */
-
-    private Color calcColor(Intersection intersection ,Ray ray)
-    {
-        Color color = intersection.geometry.getEmission();
-        // Ambient light
-        if (scene.ambientLight != null)
-        {
-            color = color.add(scene.ambientLight.getIntensity().scale(intersection.material.kA));
-        }
-        Vector v = ray.getDir();
-        if (!preprocessIntersection(intersection, v))
-        {
-            return Color.BLACK;
+        List<Intersection> intersections = scene.geometries.calculateIntersections(shadowRay);
+        if (intersections == null || intersections.isEmpty()) {
+            return true;
         }
 
-        if (scene.lights != null) {
-            for (LightSource light : scene.lights) {
-                if (setLightSource(intersection, light)) {
-                    Color iL = light.getIntensity(intersection.point);
-                    color = color.add(iL.scale(calcDiffuse(intersection)))
-                            .add(iL.scale(calcSpecular(intersection)));
-                }
+        double distanceLight = intersection.light.getDistance(intersection.point);
+
+        for (Intersection i : intersections) {
+            double distance = shadowRay.getP0().distance(i.point);
+            if (alignZero(distanceLight - distance) > 0) {
+                return false;
             }
         }
-        return color;
+        return true;
     }
-
-    /**
-     * Computes transparency (ktr) from the intersection point to the light source.
-     * Accumulates attenuation due to transparent geometries.
-     *
-     * @param intersection the evaluated intersection
-     * @return transparency factor toward the light source
-     */
-    private static final double DELTA = 0.1;
-
 }
