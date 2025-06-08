@@ -24,22 +24,23 @@ public class CustomImageTests {
      * This test demonstrates all the new effects: shadows, transparency, and reflection.
      */
     @Test
-    void fourGeometriesWithEffects() {
-        // יצירת הסצנה עם רקע דרמטי
+    void fourGeometriesWithEffects()
+    {
+        // Creating the scene with a dramatic background
         Scene scene = new Scene("Four Geometries with Effects")
                 .setBackground(new Color(20, 30, 50))
                 .setAmbientLight(new AmbientLight(new Color(15, 15, 20)));
 
-        // 1. רצפה מבריקה - Plane עם השתקפות חזקה
+        // Glossy floor - Plane with strong reflection
         Geometry floor = new Plane(new Point(0, -2.5, 0), new Vector(0, 1, 0))
                 .setEmission(new Color(30, 30, 35))
                 .setMaterial(new Material()
                         .setKD(0.2)
                         .setKS(0.8)
-                        .setKR(0.7)  // השתקפות חזקה
+                        .setKR(0.7)  // Strong reflection
                         .setShininess(100));
 
-        // 2. כדור אדום אטום - Sphere גדול
+        // Red opaque ball - Large Sphere
         Geometry redSphere = new Sphere(new Point(-1.5, 0, -2), 1.2)
                 .setEmission(new Color(180, 50, 50))
                 .setMaterial(new Material()
@@ -47,7 +48,7 @@ public class CustomImageTests {
                         .setKS(0.3)
                         .setShininess(50));
 
-        // 3. משולש כחול מתכתי - Triangle גדול ומבריק
+        // Metallic Blue Triangle - Large and Shiny Triangle
         Geometry blueTriangle = new Triangle(
                 new Point(2.5, 2, -1.5),
                 new Point(1, -1.5, -1.5),
@@ -57,10 +58,10 @@ public class CustomImageTests {
                 .setMaterial(new Material()
                         .setKD(0.2)
                         .setKS(0.6)
-                        .setKR(0.8)  // מתכת מבריקה
+                        .setKR(0.8)  // Shiny metal
                         .setShininess(120));
 
-        // 4. צילינדר ירוק שקוף - Cylinder גדול
+        // Transparent green cylinder - Large Cylinder
         Geometry greenCylinder = new Cylinder(
                 new Ray(new Point(0.5, -2.5, -3.5), new Vector(0, 1, 0)),
                 0.7,
@@ -70,20 +71,20 @@ public class CustomImageTests {
                 .setMaterial(new Material()
                         .setKD(0.1)
                         .setKS(0.2)
-                        .setKT(0.8)  // שקיפות גבוהה
+                        .setKT(0.8)  // High transparency
                         .setShininess(300));
 
-        // הוספת כל הגופים לסצנה
+        // Adding all bodies to the scene
         scene.geometries.add(floor, redSphere, blueTriangle, greenCylinder);
 
-        // 5. תאורה מאוזנת - רק אור אחד חזק
+        // Balanced lighting - just one strong light
         scene.lights.add(
                 new SpotLight(new Color(400, 350, 300), new Point(2, 4, 1), new Vector(-1, -1, -1))
                         .setKl(0.0001)
                         .setKq(0.00001)
         );
 
-        // יצירת המצלמה עם זווית דרמטית
+        // Creating a camera with a dramatic angle
         Camera camera = Camera.getBuilder()
                 .setLocation(new Point(-1, 2, 4))
                 .setDirection(new Point(0.5, -0.5, -2), new Vector(0, 1, 0))

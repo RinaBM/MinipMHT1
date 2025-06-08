@@ -21,7 +21,6 @@ public class Camera implements Cloneable
     private double vpDistance;
     private double vpWidth;
     private double vpHeight;
-
     private ImageWriter imageWriter;
     private RayTracerBase rayTracer;
     private int nX; //resolutionX
@@ -167,7 +166,6 @@ public class Camera implements Cloneable
     }
 
 
-
     /**
      * Renders the image by tracing rays for each pixel.
      * This method loops over all the pixels in the view plane
@@ -269,9 +267,6 @@ public class Camera implements Cloneable
         this.imageWriter = imageWriter;
         return this;
     }
-
-
-
 
 
     //////////////////////////////
@@ -409,11 +404,6 @@ public class Camera implements Cloneable
             camera.nY = nY;
 
             camera.imageWriter = new ImageWriter(nX, nY);
-            //if (camera.rayTracer == null)
-            //{
-               // camera.rayTracer = new SimpleRayTracer(null);
-            //}
-
 
             return this;
         }
@@ -450,13 +440,6 @@ public class Camera implements Cloneable
             // Calculate right vector and normalize all vectors
             camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
             camera.vUp = camera.vRight.crossProduct(camera.vTo).normalize();
-
-//            // If rayTracer wasn't set, create default or throw exception
-//            if (camera.rayTracer == null)
-//            {
-//                throw new IllegalStateException("RayTracer must be set before building camera");
-//            }
-
 
 
             // Return a copy of the camera
