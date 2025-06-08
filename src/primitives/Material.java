@@ -20,6 +20,10 @@ public class Material {
     public Double3 kS= Double3.ZERO;
     /** The shininess of the material. */
     public int shininess=0;
+    /** Transparency coefficient (attenuation factor for transparency) */
+    public Double3 kT = Double3.ZERO;
+    /** Reflection coefficient (attenuation factor for reflection) */
+    public Double3 kR = Double3.ZERO;
 
     /**
      * Default Constructor for the Material class.
@@ -94,6 +98,32 @@ public class Material {
      */
     public Material setShininess(int shininess) {
         this.shininess = shininess;
+        return this;
+    }
+
+    /**
+     * Sets the transparency coefficient.
+     */
+    public Material setKT(double kT) {
+        this.kT = new Double3(kT);
+        return this;
+    }
+
+    public Material setKT(Double3 kT) {
+        this.kT = kT;
+        return this;
+    }
+
+    /**
+     * Sets the reflection coefficient.
+     */
+    public Material setKR(double kR) {
+        this.kR = new Double3(kR);
+        return this;
+    }
+
+    public Material setKR(Double3 kR) {
+        this.kR = kR;
         return this;
     }
 

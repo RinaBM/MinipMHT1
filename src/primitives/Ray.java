@@ -16,6 +16,8 @@ public class Ray
 {
     private final Point head;
     private final Vector direction;
+    /** Delta value for moving point along normal to avoid self-intersection */
+    private static final double DELTA = 0.1;
 
     /**
      * Constructs a Ray with a given point and direction vector.
@@ -28,6 +30,16 @@ public class Ray
     {
         this.head = point;
         this.direction = vector.normalize();
+    }
+
+    /**
+     * Constructor for Ray with point offset along normal.
+     */
+    public Ray(Point point, Vector direction, Vector normal)
+    {
+        Vector delta = normal.scale(normal.dotProduct(direction) > 0 ? DELTA : -DELTA);
+        this.head = point.add(delta);
+        this.direction = direction.normalize();
     }
 
     /**
