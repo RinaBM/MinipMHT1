@@ -8,13 +8,45 @@ import primitives.Vector;
  * PointLight represents a light source that emits light in all directions from a specific position,
  * with attenuation (decay) depending on distance.
  */
-public class PointLight extends Light implements LightSource {
+public class PointLight extends Light implements LightSource
+{
+
+    private double radius = 0;
+
+    /**
+     * Sets the radius of the light source to simulate a non-point area for soft shadows.
+     *
+     * @param radius the radius of the area light
+     * @return this light source for chaining
+     */
+    public PointLight setRadius(double radius) {
+        this.radius = radius;
+        return this;
+    }
+
+    /**
+     * Returns the radius of the light source (used for soft shadows).
+     *
+     * @return radius of area light
+     */
+    public double getRadius() {
+        return radius;
+    }
 
 
     protected final Point position;
     protected double kC = 1.0;
     protected double kL = 0.0;
     protected double kQ = 0.0;
+
+    /**
+     * Returns the position of the point light (used for soft shadows and ray beam generation).
+     *
+     * @return the position of the light
+     */
+    public Point getPosition() {
+        return position;
+    }
 
     /**
      * Constructor for PointLight.

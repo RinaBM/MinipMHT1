@@ -3,6 +3,7 @@ import java.util.List;
 import primitives.*;
 import lighting.LightSource;
 import scene.Scene;
+import lighting.PointLight;
 import geometries.Intersectable.Intersection;
 
 import static primitives.Util.alignZero;
@@ -184,4 +185,38 @@ public class SimpleRayTracer extends RayTracerBase
         }
         return ktr;
     }
+
+
+    /**
+     * Calculates the average transparency coefficient from multiple shadow rays (soft shadow).
+     *
+     * @param intersection the intersection data
+     * @return average transparency from soft shadow rays
+     */
+    private Double3 softTransparency(Intersection intersection) {
+        PointLight pointLight = (PointLight) intersection.light;
+        double radius = pointLight.getRadius();
+        if (radius <= 0) {
+            return transparency(intersection); // fallback
+        }
+
+        List<Ray> rays = RayBeamGenerator.generateBeam(
+                pointLight.getPosition(), intersection.point, intersection.normal,
+                radius, 81); // 9x9 sampling
+
+        Double3 total = Double3.ZERO;
+        for (Ray r : rays) {
+            Intersection temp = findClosestIntersection(r);
+            if (temp == null) {
+                total = total.add(Double3.ONE);
+            } else {
+                total = total.add(temp.material.kT);
+            }
+        }
+
+        return total.reduce(rays.size());
+    }
+
+
+
 }

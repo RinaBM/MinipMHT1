@@ -1,5 +1,6 @@
 package renderer;
 import static java.awt.Color.BLUE;
+import static java.awt.Color.RED;
 
 import org.junit.jupiter.api.Test;
 
@@ -280,4 +281,40 @@ class LightsTests
                 .renderImage()
                 .writeToImage("lightTrianglesPointSpotDirection");
     }
+
+    @Test
+    void dpherePointSpotDirection()
+    {
+        // sphere1
+        scene1.geometries.add(sphere);
+
+
+        scene1.lights.add(
+                new SpotLight(new Color(750, 750, 0), new Point(0, 0, 60), new Vector(0, 0, -1))
+                        .setKc(1).setKl(0.001).setKq(0.001)
+        );
+
+
+        scene1.lights.add(
+                new SpotLight(new Color(0, 800, 800), new Point(100, 0, 0), new Vector(-1, 0, 0))
+                        .setKc(1).setKl(0.001).setKq(0.001)
+        );
+
+
+        scene1.lights.add(
+                new SpotLight(new Color(300, 0, 300), new Point(-100, 0, 0), new Vector(1, 0, -1))
+                        .setKc(1).setKl(0.001).setKq(0.001)
+        );
+
+
+
+        // render image
+        camera1
+                .setResolution(500, 500)
+                .build()
+                .renderImage()
+                .writeToImage("test");
+    }
+
+
 }

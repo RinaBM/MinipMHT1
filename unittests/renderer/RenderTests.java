@@ -107,6 +107,9 @@ class RenderTests {
                 .printGrid(100, new Color(WHITE)) //
                 .writeToImage("Multi color render test");
     }
+
+
+
 }
 
 
