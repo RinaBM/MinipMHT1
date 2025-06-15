@@ -225,6 +225,7 @@ class ReflectionRefractionTests
 
         // REMOVED: Small blue triangle in front (was blocking the view)
 
+
         // Adding all bodies to the scene - NOW 10 OBJECTS TOTAL
         scene.geometries.add(floor, redSphere, pinkSphere, greenSphere, blueSphere, purpleSphere, backPurpleSphere, orangeSphere,
                 pinkTriangle, blueTriangle, yellowTriangle);

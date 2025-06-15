@@ -249,6 +249,10 @@ public class Camera implements Cloneable
         // Calculate the color by tracing the ray
         Color color = rayTracer.traceRay(ray);
 
+        if (color == null)
+        {
+            color = Color.BLACK; // הגנה מפני null
+        }
         // Write the color to the image
         imageWriter.writePixel(j, i, color);
     }
