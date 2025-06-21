@@ -4,6 +4,7 @@ import primitives.Color;
 import primitives.Point;
 import primitives.Vector;
 import primitives.Double3;
+import primitives.Color;
 
 import renderer.Camera;
 import renderer.ImageWriter;

@@ -5,7 +5,7 @@ import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
 import primitives.Color;
-
+import java.util.concurrent.atomic.AtomicInteger;
 import scene.Scene;
 
 /**
@@ -165,7 +165,7 @@ public class Camera implements Cloneable
         return this;
     }
 
-
+    /**
     /**
      * Renders the image by tracing rays for each pixel.
      * This method loops over all the pixels in the view plane
@@ -175,19 +175,45 @@ public class Camera implements Cloneable
      */
     public Camera renderImage()
     {
-        // Loop through each pixel in the image
-        for (int i = 0; i < nY; i++)
+        int nY = this.nY;
+        int nX = this.nX;
+
+        final AtomicInteger row = new AtomicInteger(0);
+
+        Thread[] threads = new Thread[threadsCount];
+
+        for (int i = 0; i < threadsCount; i++) {
+            threads[i] = new Thread(() -> {
+                for (int y = row.getAndIncrement(); y < nY; y = row.getAndIncrement())
+                {
+                    for (int x = 0; x < nX; x++)
+                    {
+                        Ray ray = constructRay(nX, nY, x, y); // מחליף ל-constructRayThroughPixel אם זה השם שלך
+                        Color color = rayTracer.traceRay(ray);
+                        imageWriter.writePixel(x, y, color);
+                    }
+                }
+            });
+            threads[i].start();
+        }
+
+        for (Thread thread : threads)
         {
-            for (int j = 0; j < nX; j++)
+            try
             {
-                // Call castRay to calculate the color and update the pixel
-                castRay(j, i);
+                thread.join();
+            } catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
             }
         }
 
-        // Return the Camera object for chaining
         return this;
     }
+
+
+
+
 
     /**
      * Draws a grid on the image.
@@ -462,4 +488,16 @@ public class Camera implements Cloneable
             return this;
         }
     }
+
+
+
+    //#########threads##########
+    private int threadsCount = 1;
+    public Camera setMultithreading(int threads)
+    {
+        this.threadsCount = threads;
+        return this;
+    }
+
+
 }
