@@ -288,7 +288,7 @@ public class DessertTest {
                 .setLocation(new Point(0, 40, 300))
                 .setDirection(new Point(0, -10, 0), new Vector(0, 1, 0))
                 .setVpSize(200, 200).setVpDistance(300)
-                .setResolution(1200, 1200)
+                .setResolution(600, 600)
                 .build();
 
         // Enable soft shadows

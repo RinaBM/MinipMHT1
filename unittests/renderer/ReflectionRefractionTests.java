@@ -128,9 +128,12 @@ class ReflectionRefractionTests
                         .setKR(0.7)
                         .setShininess(100));
 
-        // Red sphere - moved further left and back
-        Geometry redSphere = new Sphere(new Point(-2.2, 0, -2.8), 1.2)
-                .setEmission(new Color(120, 30, 30))
+        // Red Tube - moved further left and back
+        Geometry RedTube = new Tube(
+                new Ray(new Point(-0.8, -2, -1.5), new Vector(0, 1, 0)),
+                0.3
+        )
+                .setEmission(new Color(200, 50, 50))
                 .setMaterial(new Material()
                         .setKD(0.7)
                         .setKS(0.3)
@@ -150,6 +153,7 @@ class ReflectionRefractionTests
                 .setMaterial(new Material()
                         .setKD(0.7)
                         .setKS(0.3)
+                        .setKT(0.7)
                         .setShininess(50));
 
         // Blue sphere (center-right) - moved more to the right
@@ -176,19 +180,25 @@ class ReflectionRefractionTests
                         .setKS(0.3)
                         .setShininess(50));
 
-        // NEW: Orange sphere (10th object) - moved to upper right, clear space
-        Geometry orangeSphere = new Sphere(new Point(3.2, 1.0, 0.8), 0.6)
-                .setEmission(new Color(180, 90, 30))
+        // Yellow cylinder (10th object) - low cylinder in upper right
+        Geometry yellowCylinder = new Cylinder(
+                new Ray(new Point(3.2, 0.8, 0.8), new Vector(0, 1, 0)), // Vertical axis
+                0.6,    // radius
+                0.4     // Low altitude
+        )
+                .setEmission(new Color(180, 140, 30))
                 .setMaterial(new Material()
                         .setKD(0.7)
                         .setKS(0.3)
                         .setShininess(50));
 
-        // Pink triangle (left) - moved to a better position
-        Geometry pinkTriangle = new Triangle(
-                new Point(-2.8, 0.5, 2.2),
-                new Point(-2.2, -1.2, 2.2),
-                new Point(-3.4, -1.2, 2.2)
+        // Pink polygon (left) - pentagon shape
+        Geometry pinkPolygon = new Polygon(
+                new Point(-2.8, 0.8, 2.2),   // נקודה עליונה
+                new Point(-2.4, 0.2, 2.2),   // ימין עליון
+                new Point(-2.6, -0.8, 2.2),  // ימין תחתון
+                new Point(-3.0, -0.8, 2.2),  // שמאל תחתון
+                new Point(-3.2, 0.2, 2.2)    // שמאל עליון
         )
                 .setEmission(new Color(120, 50, 80))
                 .setMaterial(new Material()
@@ -227,8 +237,8 @@ class ReflectionRefractionTests
 
 
         // Adding all bodies to the scene - NOW 10 OBJECTS TOTAL
-        scene.geometries.add(floor, redSphere, pinkSphere, greenSphere, blueSphere, purpleSphere, backPurpleSphere, orangeSphere,
-                pinkTriangle, blueTriangle, yellowTriangle);
+        scene.geometries.add(floor, RedTube, pinkSphere, greenSphere, blueSphere, purpleSphere, backPurpleSphere, yellowCylinder,
+                pinkPolygon, blueTriangle, yellowTriangle);
 
         // Balanced lighting - EXACTLY like the working test
         scene.lights.add(
