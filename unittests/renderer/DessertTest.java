@@ -7,8 +7,8 @@ import scene.Scene;
 import org.junit.jupiter.api.Test;
 
 /**
- * מחלקת טסטים לייצור תמונות של קינוחים עם צללים רכים
- */
+ * Test department to produce images of desserts with soft shadows
+ * */
 public class DessertTest {
 
     @Test
@@ -292,7 +292,7 @@ public class DessertTest {
                 .build();
 
         // Enable soft shadows
-        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(81));
+        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(324));
 
         camera.setMultithreading(4).renderImage().writeToImage("DessertPartyScene");
     }
@@ -334,9 +334,6 @@ public class DessertTest {
             );
         }
     }
-
-
-
 
 
 
