@@ -298,7 +298,7 @@ public class DessertTest {
     }
 
     private void createCakeLayer(Scene scene, Point center, double radius, double height, Color color) {
-        // יצירת צילינדר עם משולשים
+        // Creating a cylinder with triangles
         int segments = 16;
         for (int i = 0; i < segments; i++) {
             double angle1 = i * 2 * Math.PI / segments;
@@ -313,7 +313,7 @@ public class DessertTest {
             Point p1Top = center.add(offset1).add(heightOffset);
             Point p2Top = center.add(offset2).add(heightOffset);
 
-            // דפנות
+            // Sides
             scene.geometries.add(
                     new Triangle(p1, p2, p1Top)
                             .setEmission(color)
@@ -326,7 +326,7 @@ public class DessertTest {
                             .setMaterial(new Material().setKD(0.6).setKS(0.4).setShininess(30))
             );
 
-            // חלק עליון
+            // top
             scene.geometries.add(
                     new Triangle(center.add(heightOffset), p1Top, p2Top)
                             .setEmission(color.scale(0.85))
