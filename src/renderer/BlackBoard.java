@@ -25,7 +25,7 @@ public class BlackBoard {
      * @param res  resolution of the grid (sqrt of total rays)
      * @param size size of the sampling board (light radius)
      * @param vTo  direction from light to surface point
-     *llel to vTo)
+     * @param unused_vUp unused parameter (kept for compatibility)
      * @param p0   center point of the board (light position)
      */
     public BlackBoard(int res, double size, Vector vTo, Vector unused_vUp, Point p0) {
@@ -42,26 +42,37 @@ public class BlackBoard {
         this.p0 = p0;
     }
 
-
     /**
      * Constructs a ray from the board to the surface point (p).
-     * Skips rays outside the circular light radius.
+     * Uses improved randomization for softer shadows.
      *
      * @param j column in the board
      * @param i row in the board
      * @param p surface point to connect
-     * @return Ray from board to p or null if outside
+     * @return Ray from board to p or null if outside acceptable range
      */
     public Ray constructRay(int j, int i, Point p) {
         double pixelSize = size / res;
-        double xOffset = (j - (res - 1) / 2.0) * pixelSize;
-        double yOffset = (i - (res - 1) / 2.0) * pixelSize;
+
+        // רנדומיזציה מלאה בתוך הפיקסל
+        double randX = (Math.random() - 0.5) * pixelSize;
+        double randY = (Math.random() - 0.5) * pixelSize;
+
+        double xOffset = (j - (res - 1) / 2.0) * pixelSize + randX;
+        double yOffset = (i - (res - 1) / 2.0) * pixelSize + randY;
 
         Point pij = p0;
         if (!isZero(xOffset)) pij = pij.add(vRight.scale(xOffset));
         if (!isZero(yOffset)) pij = pij.add(vUp.scale(yOffset));
 
-        if (pij.distance(p0) > size / 2) return null;
+        // הרחב קצת את הגבול - תן ל"מחוץ לעיגול" עדיין לעבור לפעמים
+        double distance = pij.distance(p0);
+        if (distance > size / 2) {
+            // 70% סיכוי שנשמור נקודות שבגבול המורחב
+            if (distance > size / 2 * 1.2 || Math.random() < 0.3) {
+                return null;
+            }
+        }
 
         Vector dir = p.subtract(pij);
         if (isZero(dir.lengthSquared())) return null;

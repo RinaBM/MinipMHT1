@@ -131,14 +131,13 @@ public class SimpleRayTracer extends RayTracerBase {
                 res, radius,
                 intersection.l,
                 new Vector(0, -intersection.l.dotProduct(Vector.AXIS_Z), intersection.l.dotProduct(Vector.AXIS_Y)),
-
-
                 pointLight.getPosition()
         );
 
         Double3 total = Double3.ZERO;
         int count = 0;
 
+        // הסרתי את הדגימה הכפולה - רק לולאה אחת!
         for (int i = 0; i < res; i++) {
             for (int j = 0; j < res; j++) {
                 Ray ray = board.constructRay(j, i, intersection.point);
@@ -146,6 +145,7 @@ public class SimpleRayTracer extends RayTracerBase {
 
                 Ray shadowRay = new Ray(ray.getP0(), ray.getDir(), intersection.normal);
                 List<Intersection> blocks = scene.geometries.calculateIntersections(shadowRay, pointLight.getDistance(intersection.point));
+
                 Double3 ktr = Double3.ONE;
                 if (blocks != null) {
                     for (Intersection b : blocks) {
@@ -163,9 +163,6 @@ public class SimpleRayTracer extends RayTracerBase {
 
         return count == 0 ? Double3.ONE : total.reduce(count);
     }
-
-
-
     public SimpleRayTracer setNumOfRays(double numOfRays) {
         this.numOfRays = numOfRays;
         return this;
