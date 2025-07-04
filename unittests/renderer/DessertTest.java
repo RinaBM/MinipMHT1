@@ -20,7 +20,7 @@ public class DessertTest {
 
         // Floor (marble-like)
         scene.geometries.add(
-                new Plane(new Point(0, -60, 0), new Vector(0, 1, 0))
+                new Plane(new Point(33330, -60, 0), new Vector(0, 1, 0))
                         .setEmission(new Color(240, 200, 210))
                         .setMaterial(new Material().setKD(0.6).setKS(0.4).setShininess(50))
         );
@@ -288,11 +288,11 @@ public class DessertTest {
                 .setLocation(new Point(0, 40, 300))
                 .setDirection(new Point(0, -10, 0), new Vector(0, 1, 0))
                 .setVpSize(200, 200).setVpDistance(300)
-                .setResolution(1200, 1200)
+                .setResolution(400, 400)
                 .build();
 
         // Enable soft shadows
-        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(324));
+        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(81));
 
         camera.setMultithreading(4).renderImage().writeToImage("DessertPartyScene");
     }

@@ -118,7 +118,7 @@ public class OrigamiDiamondTest {
                 .setLocation(new Point(0, 0, 100))
                 .setDirection(new Point(0, 0, 0), new Vector(0, 1, 0))
                 .setVpSize(120, 80).setVpDistance(100)
-                .setResolution(900, 600)
+                .setResolution(400, 300)
                 .build();
 
         camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(144));
