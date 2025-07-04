@@ -266,35 +266,47 @@ public class DessertTest {
 
         // === LIGHTING ===
 
-        // Main light source with soft shadow
+// Main light source - הרחקתי ואיזנתי
         scene.lights.add(
-                new PointLight(new Color(380, 300, 220), new Point(-20, 90, 80))
-                        .setKl(0.002).setKq(0.0001).setRadius(400)
+                new PointLight(new Color(250, 200, 150), new Point(-80, 80, 100))  // הרחקתי ל-X=-80, Z=100
+                        .setKl(0.002).setKq(0.0001).setRadius(35)  // רדיוס קטן יותר
         );
 
-        // Secondary light source
+// Secondary light source - הרחקתי גם אותו
         scene.lights.add(
-                new PointLight(new Color(300, 300, 325), new Point(60, 70, 40))
-                        .setKl(0.003).setKq(0.0001).setRadius(400)
+                new PointLight(new Color(180, 180, 200), new Point(80, 90, 80))  // הרחקתי ל-X=80
+                        .setKl(0.003).setKq(0.0001).setRadius(30)
         );
 
-        // Fill light
+// אור ייעודי לגלידה - מרחק בינוני
         scene.lights.add(
-                new DirectionalLight(new Color(20, 16, 16), new Vector(0.3, -1, -0.5))
+                new PointLight(new Color(150, 140, 120), new Point(-100, 40, 60))  // מרחק בינוני
+                        .setKl(0.001).setKq(0.0001).setRadius(25)
         );
 
-        // Camera
+// Fill light
+        scene.lights.add(
+                new DirectionalLight(new Color(15, 12, 12), new Vector(0.3, -1, -0.5))
+        );
+
+// אור רך כללי
+        scene.lights.add(
+                new PointLight(new Color(80, 80, 100), new Point(0, 120, 120))  // מרחק גדול
+                        .setKl(0.001).setKq(0.0001).setRadius(40)
+        );
+
+// Camera
         Camera camera = Camera.getBuilder()
                 .setLocation(new Point(0, 40, 300))
                 .setDirection(new Point(0, -10, 0), new Vector(0, 1, 0))
                 .setVpSize(200, 200).setVpDistance(300)
-                .setResolution(600, 600)
+                .setResolution(800, 800)
                 .build();
 
-        // Enable soft shadows
-        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(324));
+// Enable soft shadows - הגדל מספר קרניים
+        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(648)); // 25x25
 
-        camera.setMultithreading(4).renderImage().writeToImage("DessertPartyScene");
+        camera.renderImage().writeToImage("DessertPartyScene");
     }
 
     private void createCakeLayer(Scene scene, Point center, double radius, double height, Color color) {
