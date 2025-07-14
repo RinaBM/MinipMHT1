@@ -15,6 +15,32 @@ public class Tube extends RadialGeometry
 {
     final Ray axisRay;
 
+
+    /**
+     * Compute a bounded AABB for culling (approximates the infinite extent).
+     */
+    @Override
+    protected BoundingBox computeBoundingBox() {
+        Point  origin = axisRay.getP0();
+        Vector dir    = axisRay.getDir().normalize();
+        double EXTENT = 1000.0;
+        Point axisMin = origin.add(dir.scale(-EXTENT));
+        Point axisMax = origin.add(dir.scale( EXTENT));
+        double r = radius;
+
+        double minX = Math.min(axisMin.getX(), axisMax.getX()) - r;
+        double minY = Math.min(axisMin.getY(), axisMax.getY()) - r;
+        double minZ = Math.min(axisMin.getZ(), axisMax.getZ()) - r;
+        double maxX = Math.max(axisMin.getX(), axisMax.getX()) + r;
+        double maxY = Math.max(axisMin.getY(), axisMax.getY()) + r;
+        double maxZ = Math.max(axisMin.getZ(), axisMax.getZ()) + r;
+
+        return new BoundingBox(
+                new Point(minX, minY, minZ),
+                new Point(maxX, maxY, maxZ)
+        );
+    }
+
     /**
      * Constructs a Tube with the given axis ray and radius.
      *

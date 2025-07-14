@@ -1,67 +1,89 @@
 package geometries;
+
 import primitives.Ray;
-import primitives.Point;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 /**
- * A collection of geometric objects that can be intersected by a ray.
+ * Composite of multiple Intersectable objects.
+ * Supports optional BVH optimization by grouping primitives hierarchically.
  */
-public class Geometries extends Intersectable
-{
+public class Geometries extends Intersectable {
 
-    /** List of geometric objects */
-    private final List<Intersectable> geometries = new LinkedList<>();
-
-    /** Default constructor - creates an empty collection */
-    public Geometries() {}
+    /** List of all child geometries in the group */
+    private final List<Intersectable> children = new ArrayList<>();
 
     /**
-     * Constructor with initial geometric objects
-     * @param geometries objects to add
+     * Constructs a composite geometry group from zero or more shapes.
+     * @param elems array of Intersectable elements to include in this group
      */
-    public Geometries(Intersectable... geometries)
-    {
-        add(geometries);
-    }
-
-    /**
-     * Adds objects to the collection
-     * @param geometries objects to add
-     */
-    public void add(Intersectable... geometries)
-    {
-        for (Intersectable g : geometries)
-        {
-            this.geometries.add(g);
+    public Geometries(Intersectable... elems) {
+        for (var e : elems) {
+            if (e != null) children.add(e);
         }
     }
 
     /**
-     * Finds intersection points with the ray (currently returns null)
-     * @param ray the ray
-     * @return null
+     * Adds more geometries to the group.
+     * @param elems Intersectable elements to add
+     */
+    public void add(Intersectable... elems) {
+        for (var e : elems) {
+            if (e != null) children.add(e);
+        }
+    }
+
+    /**
+     * Returns the internal list of children geometries.
+     * @return list of Intersectables
+     */
+    public List<Intersectable> getChildren() {
+        return children;
+    }
+
+    /**
+     * Computes the bounding box that contains all children.
+     * @return the enclosing bounding box
      */
     @Override
-    protected List<Intersection> calculateIntersectionsHelper(Ray ray, double maxDistance)
-    {
-        List<Intersection> result = null;
+    protected BoundingBox computeBoundingBox() {
+        return BoundingBox.unionOf(children);
+    }
 
-        for (Intersectable item : geometries)
-        {
-            List<Intersection> intersections = item.calculateIntersections(ray, maxDistance);
-            if (intersections != null)
-            {
-                if (result == null)
-                {
-                    result = new LinkedList<>();
-                }
-                result.addAll(intersections);
+    /**
+     * Computes all intersections of the ray with geometries in the group.
+     * @param ray the ray to intersect
+     * @return list of intersections or null if none
+     */
+    @Override
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
+        List<Intersection> result = null;
+        for (Intersectable g : children) {
+            var hits = g.calculateIntersections(ray);
+            if (hits != null) {
+                if (result == null) result = new ArrayList<>();
+                result.addAll(hits);
             }
         }
-
         return result;
     }
 
+    /**
+     * Returns true if the group has no geometries.
+     * @return true if empty
+     */
+    public boolean isEmpty() {
+        return children.isEmpty();
+    }
+
+    /**
+     * Builds the BVH tree from current geometries (optional acceleration).
+     * After building, replaces the children list with a single BVHNode root.
+     */
+    public void buildBVH() {
+        if (children.size() <= 1) return;
+        BVHNode root = BVHNode.build(children);
+        children.clear();
+        children.add(root);
+    }
 }

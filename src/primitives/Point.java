@@ -98,4 +98,31 @@ public class Point
         this(other.xyz);
     }
 
+    /**
+     * Retrieves the x-coordinate of this point.
+     *
+     * @return x-coordinate value
+     */
+    public double getX() {
+        return xyz.d1();
+    }
+
+    /**
+     * Retrieves the y-coordinate of this point.
+     *
+     * @return y-coordinate value
+     */
+    public double getY() {
+        return xyz.d2();
+    }
+
+    /**
+     * Retrieves the z-coordinate of this point.
+     *
+     * @return z-coordinate value
+     */
+    public double getZ() {
+        return xyz.d3();
+    }
+
 }

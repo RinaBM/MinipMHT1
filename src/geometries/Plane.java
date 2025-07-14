@@ -18,6 +18,21 @@ public class Plane extends Geometry
     private final Point q0;
     private final Vector normal;
 
+
+
+    /**
+     * Computes an (infinite) axis-aligned bounding box for the plane.
+     * Since a plane is unbounded, it extends to ±∞ on all axes.
+     */
+    @Override
+    protected BoundingBox computeBoundingBox() {
+        return new BoundingBox(
+                new Point(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY),
+                new Point(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY)
+        );
+    }
+
+
     /**
      * Constructor that builds a plane from three non-collinear points.
      * Calculates the normal using the cross product of the vectors from p1 to p2 and from p1 to p3.

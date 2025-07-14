@@ -14,6 +14,26 @@ public class Sphere extends RadialGeometry
 {
     final Point center;
 
+
+    /**
+     * Compute this sphere’s axis‐aligned bounding box for cheap rejection.
+     */
+    @Override
+    protected BoundingBox computeBoundingBox() {
+        double r = radius;  // inherited from RadialGeometry
+        Point min = new Point(
+                center.getX() - r,
+                center.getY() - r,
+                center.getZ() - r
+        );
+        Point max = new Point(
+                center.getX() + r,
+                center.getY() + r,
+                center.getZ() + r
+        );
+        return new BoundingBox(min, max);
+    }
+
     /**
      * Constructs a Sphere with the specified center and radius.
      * @param center the center point of the sphere
