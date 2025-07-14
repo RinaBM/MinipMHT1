@@ -239,25 +239,19 @@ public class DessertTest {
         {
             double angle = i * Math.PI * 2 / 5;
 
-            //רדיוס הנרות - שיהיו בתוך העוגה
             double candleX = 20 + Math.cos(angle) * 8;
             double candleZ = Math.sin(angle) * 8;
 
-            // גוף הנר
-            //הY פה - גובה בסיס הנר
             scene.geometries.add(
                     new Triangle(
                             new Point(candleX - 0.5, -21, candleZ - 0.5),
                             new Point(candleX + 0.5, -21, candleZ - 0.5),
-                            //הY פה - גובה קצה הנר
                             new Point(candleX, -8, candleZ))
                             .setEmission(new Color(255, 255, 240))
                             .setMaterial(new Material().setKD(0.6).setKS(0.4).setShininess(30))
             );
 
-            // להבה
             scene.geometries.add(
-                    //הY פה - גובה הלהבה
                     new Sphere(new Point(candleX, -7, candleZ), 1.5)
                             .setEmission(new Color(255, 100, 0))
                             .setMaterial(new Material().setKD(0.3).setKS(0.1).setShininess(10))
@@ -266,21 +260,21 @@ public class DessertTest {
 
         // === LIGHTING ===
 
-// Main light source - הרחקתי ואיזנתי
+// Main light source
         scene.lights.add(
-                new PointLight(new Color(250, 200, 150), new Point(-80, 80, 100))  // הרחקתי ל-X=-80, Z=100
-                        .setKl(0.002).setKq(0.0001).setRadius(35)  // רדיוס קטן יותר
+                new PointLight(new Color(250, 200, 150), new Point(-80, 80, 100))
+                        .setKl(0.002).setKq(0.0001).setRadius(35)
         );
 
-// Secondary light source - הרחקתי גם אותו
+// Secondary light source
         scene.lights.add(
-                new PointLight(new Color(180, 180, 200), new Point(80, 90, 80))  // הרחקתי ל-X=80
+                new PointLight(new Color(180, 180, 200), new Point(80, 90, 80))
                         .setKl(0.003).setKq(0.0001).setRadius(30)
         );
 
-// אור ייעודי לגלידה - מרחק בינוני
+// Dedicated ice cream light - medium distance
         scene.lights.add(
-                new PointLight(new Color(150, 140, 120), new Point(-100, 40, 60))  // מרחק בינוני
+                new PointLight(new Color(150, 140, 120), new Point(-100, 40, 60))
                         .setKl(0.001).setKq(0.0001).setRadius(25)
         );
 
@@ -289,9 +283,9 @@ public class DessertTest {
                 new DirectionalLight(new Color(15, 12, 12), new Vector(0.3, -1, -0.5))
         );
 
-// אור רך כללי
+// Light only general
         scene.lights.add(
-                new PointLight(new Color(80, 80, 100), new Point(0, 120, 120))  // מרחק גדול
+                new PointLight(new Color(80, 80, 100), new Point(0, 120, 120))
                         .setKl(0.001).setKq(0.0001).setRadius(40)
         );
 
@@ -303,8 +297,7 @@ public class DessertTest {
                 .setResolution(800, 800)
                 .build();
 
-// Enable soft shadows - הגדל מספר קרניים
-        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(648)); // 25x25
+        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(324));
 
         camera.renderImage().writeToImage("DessertPartyScene");
     }
