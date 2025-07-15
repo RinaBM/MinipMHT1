@@ -9,7 +9,8 @@ import org.junit.jupiter.api.Test;
 /**
  * Test department to produce images of desserts with soft shadows
  * */
-public class DessertTest {
+public class DessertTest
+{
 
     @Test
     void testDessertPartyScene()
@@ -294,12 +295,12 @@ public class DessertTest {
                 .setLocation(new Point(0, 40, 300))
                 .setDirection(new Point(0, -10, 0), new Vector(0, 1, 0))
                 .setVpSize(200, 200).setVpDistance(300)
-                .setResolution(800, 800)
+                .setResolution(500, 500)
                 .build();
 
-        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(324));
+        camera.setRayTracer(new SimpleRayTracer(scene).setNumOfRays(648));
 
-        camera.renderImage().writeToImage("DessertPartyScene");
+        camera.setMultithreading(4).renderImage().writeToImage("DessertPartyScene");
     }
 
     private void createCakeLayer(Scene scene, Point center, double radius, double height, Color color) {
@@ -339,6 +340,9 @@ public class DessertTest {
             );
         }
     }
+
+
+
 
 
 

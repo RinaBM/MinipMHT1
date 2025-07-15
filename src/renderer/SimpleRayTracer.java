@@ -137,7 +137,6 @@ public class SimpleRayTracer extends RayTracerBase {
         Double3 total = Double3.ZERO;
         int count = 0;
 
-        // הסרתי את הדגימה הכפולה - רק לולאה אחת!
         for (int i = 0; i < res; i++) {
             for (int j = 0; j < res; j++) {
                 Ray ray = board.constructRay(j, i, intersection.point);

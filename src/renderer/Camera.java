@@ -5,7 +5,6 @@ import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
 import primitives.Color;
-import java.util.concurrent.atomic.AtomicInteger;
 import scene.Scene;
 
 /**
@@ -175,27 +174,28 @@ public class Camera implements Cloneable
      */
     public Camera renderImage()
     {
+        PixelManager pixelManager = new PixelManager(nX, nY);
+
+
         int nY = this.nY;
         int nX = this.nX;
 
-        final AtomicInteger row = new AtomicInteger(0);
-
         Thread[] threads = new Thread[threadsCount];
 
-        for (int i = 0; i < threadsCount; i++) {
+        for (int i = 0; i < threadsCount; ++i) {
             threads[i] = new Thread(() -> {
-                for (int y = row.getAndIncrement(); y < nY; y = row.getAndIncrement())
-                {
-                    for (int x = 0; x < nX; x++)
-                    {
-                        Ray ray = constructRay(nX, nY, x, y); // מחליף ל-constructRayThroughPixel אם זה השם שלך
-                        Color color = rayTracer.traceRay(ray);
-                        imageWriter.writePixel(x, y, color);
-                    }
+                PixelManager.Pixel pixel;
+                while ((pixel = pixelManager.nextPixel()) != null) {
+                    Ray ray = constructRay(nX, nY, pixel.col(), pixel.row());
+                    Color color = rayTracer.traceRay(ray);
+                    imageWriter.writePixel(pixel.col(), pixel.row(), color);
+                    pixelManager.pixelDone();
                 }
             });
             threads[i].start();
         }
+
+
 
         for (Thread thread : threads)
         {

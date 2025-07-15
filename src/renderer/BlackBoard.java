@@ -28,15 +28,16 @@ public class BlackBoard {
      * @param unused_vUp unused parameter (kept for compatibility)
      * @param p0   center point of the board (light position)
      */
-    public BlackBoard(int res, double size, Vector vTo, Vector unused_vUp, Point p0) {
+    public BlackBoard(int res, double size, Vector vTo, Vector unused_vUp, Point p0)
+    {
         this.res = res;
         this.size = size;
         this.vTo = vTo.normalize();
 
-        // נבחר וקטור עזר שלא מקביל ל־vTo
+        // An auxiliary vector is chosen that is not parallel to vTo.
         Vector temp = Math.abs(vTo.dotProduct(Vector.AXIS_Y)) < 0.9 ? Vector.AXIS_Y : Vector.AXIS_Z;
 
-        // בונים מערכת מאונכת
+        // Building a vertical system
         this.vRight = this.vTo.crossProduct(temp).normalize();
         this.vUp = this.vRight.crossProduct(this.vTo).normalize();
         this.p0 = p0;
@@ -54,7 +55,7 @@ public class BlackBoard {
     public Ray constructRay(int j, int i, Point p) {
         double pixelSize = size / res;
 
-        // רנדומיזציה מלאה בתוך הפיקסל
+        // Full randomization within the pixel
         double randX = (Math.random() - 0.5) * pixelSize;
         double randY = (Math.random() - 0.5) * pixelSize;
 
@@ -65,10 +66,10 @@ public class BlackBoard {
         if (!isZero(xOffset)) pij = pij.add(vRight.scale(xOffset));
         if (!isZero(yOffset)) pij = pij.add(vUp.scale(yOffset));
 
-        // הרחב קצת את הגבול - תן ל"מחוץ לעיגול" עדיין לעבור לפעמים
+        // Expand the boundary a bit - let the "outside the circle" still pass sometimes
         double distance = pij.distance(p0);
         if (distance > size / 2) {
-            // 70% סיכוי שנשמור נקודות שבגבול המורחב
+            // 70% chance we will keep points in the extended limit
             if (distance > size / 2 * 1.2 || Math.random() < 0.3) {
                 return null;
             }
